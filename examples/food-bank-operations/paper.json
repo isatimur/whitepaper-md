@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "Operations Review",
+  "subtitle": "How Thistledown Community Food Bank handles food from door to parcel",
+  "kicker": "Review · Committee paper",
+  "organisation": "Thistledown Community Food Bank",
+  "authors": ["Priya Anselm, Review lead"],
+  "date": "May 2027",
+  "version": "1.0",
+  "abstract": "This review follows food through the Thistledown Community Food Bank, from receiving to parcel. It finds a well-run service with three places to save volunteer time and cut waste: sorting, date checks and stock rotation. It makes four recommendations, each with an owner. All numbers are sample data, and the food bank is fictional.",
+  "highlights": [
+    { "value": "78%", "label": "of incoming food packed (sample)" },
+    { "value": "5%", "label": "discarded (sample)" },
+    { "value": "2 h", "label": "a week saved by one date check (sample)" }
+  ],
+  "keywords": ["food bank", "operations", "volunteers"],
+  "body": "paper.md",
+  "theme": "civic",
+  "paper": "a4",
+  "lang": "en",
+  "runningTitle": "Operations Review",
+  "disclaimer": "A fictional review written to show the whitepaper-md engine. The food bank, its people and every number are invented sample data."
+}

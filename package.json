@@ -1,0 +1,51 @@
+{
+  "name": "whitepaper-md",
+  "version": "0.1.0",
+  "description": "Turn Markdown and a little JSON into a whitepaper that looks published. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "whitepaper-md": "cli/whitepaper-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "whitepaper",
+    "report",
+    "markdown",
+    "pdf",
+    "html",
+    "print",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/whitepaper-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/whitepaper-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/whitepaper-md/issues"
+  },
+  "license": "MIT"
+}

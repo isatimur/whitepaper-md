@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Whitepaper social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #e9ecf1; color: #0d1117; position: relative; font-family: "Instrument Serif", Georgia, serif; }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 610px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .name { font: 500 24px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .02em; }
+  h1 { font-weight: 400; font-size: 118px; line-height: .92; letter-spacing: -.025em; }
+  h1 mark { background: linear-gradient(transparent 52%, #ffe14a 52% 92%, transparent 92%); color: inherit; }
+  p { font-size: 34px; line-height: 1.16; color: #2a3340; max-width: 560px; }
+  .tags { font: 500 19px/1 "IBM Plex Mono", ui-monospace, monospace; display: flex; gap: 14px; }
+  .tags span { border: 2px solid #0d1117; padding: 8px 12px; border-radius: 2px; }
+  .page { position: absolute; width: 292px; box-shadow: 0 2px 4px rgba(13,17,23,.1), 0 28px 56px rgba(13,17,23,.26); background: #fff; }
+  .a { right: 372px; top: 96px; transform: rotate(-7deg); }
+  .b { right: 70px; top: 44px; transform: rotate(6deg); }
+  .c { right: 215px; top: 170px; transform: rotate(-1deg); }
+  .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #0d1117; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">whitepaper-md</div>
+    <h1>White<wbr>paper</h1>
+    <p>Markdown and a little JSON, turned into a whitepaper that <mark>looks published</mark>.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <img class="page a" src="../../site/shots/lab-cover.jpg" alt="">
+  <img class="page b" src="../../site/shots/editorial-cover.jpg" alt="">
+  <img class="page c" src="../../site/shots/crisp-cover.jpg" alt="">
+  <div class="rule"></div>
+</body>
+</html>

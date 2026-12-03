@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "Every Object Seen",
+  "subtitle": "A small-team plan to digitise the Alder Row Museum collection",
+  "kicker": "Technical note · Collections",
+  "organisation": "Alder Row Museum",
+  "authors": ["Hollis Brandt, Curator", "Zainab Okafor, Volunteer lead"],
+  "date": "September 2027",
+  "version": "0.9",
+  "abstract": "The Alder Row Museum holds 6,200 objects and can show fewer than a tenth of them. This note proposes a four-step workflow that one curator and one volunteer can run: photograph, name, describe and publish. It suggests a simple way to choose what to do first, a plain-text record format that lasts, and a plan to keep the work going as new gifts arrive.\n\nThe museum and all numbers are fictional sample data.",
+  "highlights": [
+    { "value": "6,200", "label": "objects in the collection (sample)" },
+    { "value": "4 yrs", "label": "to finish at two days a week (sample)" },
+    { "value": "4", "label": "steps in the workflow" }
+  ],
+  "keywords": ["digitisation", "museums", "collections"],
+  "body": "paper.md",
+  "theme": "lab",
+  "paper": "a4",
+  "lang": "en",
+  "runningTitle": "Every Object Seen",
+  "disclaimer": "A fictional technical note written to show the whitepaper-md engine. The museum, the people and every number are invented."
+}

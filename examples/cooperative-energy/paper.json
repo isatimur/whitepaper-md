@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "Rooftops Together",
+  "subtitle": "A five-year roadmap for community solar at Brindle Valley Energy Co-operative",
+  "kicker": "Whitepaper · Member edition",
+  "organisation": "Brindle Valley Energy Co-operative",
+  "authors": ["Imani Okoro, Head of Programmes", "Tomasz Wrenfield, Analyst"],
+  "date": "March 2027",
+  "version": "1.0",
+  "abstract": "Brindle Valley Energy Co-operative has eleven solar sites and a long waiting list of members who want to join the next one. This paper compares three ways to grow: new community roofs, shared storage and member loans. It recommends roofs and loans first, with storage in year three. It sets out a five-year plan in three stages, each ending in a members' vote, and names the risks that could slow it down.\n\nAll numbers are sample data. The co-operative is fictional.",
+  "highlights": [
+    { "value": "3.8 MW", "label": "planned capacity in year five (sample)" },
+    { "value": "9", "label": "new community roofs (sample)" },
+    { "value": "£2.1 M", "label": "member loans raised (sample)" }
+  ],
+  "keywords": ["community energy", "solar", "co-operatives", "member finance"],
+  "body": "paper.md",
+  "references": [
+    { "id": "ledger24", "text": "Hallam, R. (2024). *The Community Energy Ledger: a decade of small projects*. Fictional Press.", "url": "https://example.org/ledger" },
+    { "id": "pathways25", "text": "Valley Futures Forum (2025). *Pathways for local power*. Working paper 14.", "url": "https://example.org/pathways" },
+    { "id": "gridfit25", "text": "Ostrander, J. (2025). *Batteries at the village scale*. Journal of Imagined Energy, 6(2), 40-58." }
+  ],
+  "theme": "crisp",
+  "paper": "a4",
+  "lang": "en",
+  "runningTitle": "Rooftops Together",
+  "disclaimer": "A fictional report written to show the whitepaper-md engine. The co-operative, the people and every number are invented sample data."
+}

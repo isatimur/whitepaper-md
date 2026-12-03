@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "whitepaper-md",
+  "displayName": "Whitepaper",
+  "version": "0.1.0",
+  "description": "Turn Markdown and a little JSON into a whitepaper that looks published. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/whitepaper-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/whitepaper-md/",
+  "repository": "https://github.com/isatimur/whitepaper-md",
+  "license": "MIT",
+  "keywords": ["whitepaper", "report", "markdown", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

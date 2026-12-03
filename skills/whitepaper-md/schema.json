@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "Whitepaper",
+  "description": "The meta file of one report. The text itself is a Markdown file named in \"body\".",
+  "type": "object",
+  "required": ["title", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160, "description": "The title on the cover." },
+    "subtitle": { "type": "string", "maxLength": 240, "description": "One line under the title." },
+    "kicker": { "type": "string", "maxLength": 60, "description": "A short label on the cover, such as \"Policy brief\"." },
+    "authors": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 80 }, "description": "One line per author, such as \"Ada Rowe, Lead author\"." },
+    "organisation": { "type": "string", "maxLength": 80 },
+    "date": { "type": "string", "maxLength": 40, "description": "Free text, such as \"March 2027\"." },
+    "version": { "type": "string", "maxLength": 24, "description": "Such as \"1.0\". The word \"Version\" is added for you." },
+    "abstract": { "type": "string", "maxLength": 4000, "description": "The abstract or executive summary. Inline Markdown and paragraphs (blank line) work." },
+    "abstractTitle": { "type": "string", "maxLength": 40, "description": "Replaces the word \"Abstract\", for example \"Executive summary\"." },
+    "highlights": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["value", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60 }
+        }
+      },
+      "description": "Up to four key figures shown on the abstract page."
+    },
+    "keywords": { "type": "array", "maxItems": 10, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+    "body": { "type": "string", "minLength": 1, "maxLength": 260, "description": "Path to the Markdown file, relative to this JSON file." },
+    "references": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "maxLength": 40, "description": "Cite it in the text as [@id]." },
+          "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+          "url": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "theme": { "enum": ["crisp", "journal", "editorial", "lab", "civic"], "default": "crisp" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "runningTitle": { "type": "string", "maxLength": 60, "description": "Short title for the running header. Defaults to the title." },
+    "numbered": { "type": "boolean", "default": true, "description": "Number the headings (1, 1.1, 1.1.1)." },
+    "toc": { "type": "boolean", "default": true, "description": "Print a table of contents with page numbers." },
+    "tocDepth": { "enum": [1, 2, 3], "default": 2 },
+    "chapterBreak": { "type": "boolean", "description": "Start every top-level chapter on a new page. The default depends on the theme." },
+    "lists": { "type": "boolean", "default": true, "description": "List figures and tables after the contents." },
+    "disclaimer": { "type": "string", "maxLength": 600, "description": "Small print at the foot of the cover." },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Override words the engine prints, each up to 40 characters.",
+      "properties": {
+        "contents": { "type": "string", "maxLength": 40 }, "abstract": { "type": "string", "maxLength": 40 }, "keywords": { "type": "string", "maxLength": 40 },
+        "figure": { "type": "string", "maxLength": 40 }, "table": { "type": "string", "maxLength": 40 }, "figures": { "type": "string", "maxLength": 40 },
+        "tables": { "type": "string", "maxLength": 40 }, "notes": { "type": "string", "maxLength": 40 }, "references": { "type": "string", "maxLength": 40 },
+        "page": { "type": "string", "maxLength": 40 }, "of": { "type": "string", "maxLength": 40 }, "section": { "type": "string", "maxLength": 40 },
+        "version": { "type": "string", "maxLength": 40 }, "date": { "type": "string", "maxLength": 40 }, "by": { "type": "string", "maxLength": 40 },
+        "continued": { "type": "string", "maxLength": 40 }, "note": { "type": "string", "maxLength": 40 }, "key": { "type": "string", "maxLength": 40 },
+        "warning": { "type": "string", "maxLength": 40 }, "tip": { "type": "string", "maxLength": 40 }, "chapter": { "type": "string", "maxLength": 40 }
+      }
+    }
+  }
+}

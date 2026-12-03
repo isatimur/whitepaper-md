@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Review</title>
+<meta name="generator" content="whitepaper-md">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%;background:#cfd3d9}
+body{background:#cfd3d9;min-height:100vh}
+a{color:inherit}
+#wp-pages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0 56px}
+.nojs{max-width:40em;margin:2rem auto;padding:1rem;font:16px/1.5 system-ui,sans-serif;background:#fff}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--paper,#fff);color:var(--ink,#111);
+  box-shadow:0 1px 2px rgba(15,20,30,.12),0 14px 38px rgba(15,20,30,.18)}
+.sheet-body{position:absolute;top:var(--mt);bottom:var(--mb);left:var(--mx);right:var(--mx);overflow:hidden;
+  font-family:var(--f-body);font-size:var(--fs);line-height:var(--lh);color:var(--ink);font-kerning:normal;
+  font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  display:flow-root}
+.sheet--cover .sheet-body{inset:0;overflow:hidden}
+.sheet-body>*{margin-bottom:var(--gap,.8em)}
+.sheet-body>:last-child{margin-bottom:0}
+.sheet-body>:first-child{margin-top:0!important}
+.sheet-body p{orphans:2;widows:2}
+.sheet-body a{color:inherit}
+.run-head,.run-foot{font-family:var(--f-body);position:absolute;left:var(--mx);right:var(--mx);display:flex;justify-content:space-between;align-items:baseline;gap:1.2em;white-space:nowrap}
+.run-head{top:var(--hy,11mm)}
+.run-foot{bottom:var(--fy,10mm)}
+.run-head span,.run-foot>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rf-r{flex:none}
+.rf-r b{font-weight:inherit;font-variant-numeric:tabular-nums}
+
+/* Cover: themes draw it; these are the mechanics */
+.cover{position:absolute;inset:0;overflow:hidden}
+.cover-art{position:absolute;inset:0}
+.cover-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+
+/* Links, notes, citations */
+.sheet-body a.ext,.sheet-body a.xref,.sheet-body .cite a,.sheet-body a.url{color:var(--link,var(--accent));text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.16em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.sheet-body a.url{overflow-wrap:anywhere;font-size:.92em}
+.sheet-body .cite a{text-decoration:none}
+sup.fn{font-size:.7em;line-height:0;vertical-align:super;font-weight:600;margin-inline-start:.08em}
+sup.fn a{text-decoration:none;color:var(--accent)}
+del{opacity:.6}
+code{font-family:var(--f-mono);font-size:.88em;letter-spacing:-.01em}
+.sheet-body hr.rule{border:0;height:1px;background:var(--rule);margin-block:1.2em}
+
+/* Lists */
+ul.md{list-style:none}
+ul.md li{position:relative;padding-inline-start:1.4em}
+ul.md li::before{content:"";position:absolute;inset-inline-start:.25em;top:.62em;width:.32em;height:.32em;background:var(--accent);border-radius:50%}
+ol.md{padding-inline-start:1.7em}
+ol.md li{padding-inline-start:.25em}
+ol.md li::marker{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+ul.md li+li,ol.md li+li{margin-top:.28em}
+li>ul.md,li>ol.md{margin-top:.28em}
+
+/* Tables, figures, captions */
+.tbl{break-inside:avoid}
+.tbl table{width:100%;border-collapse:collapse;font-size:.88em;line-height:1.35}
+.tbl th,.tbl td{padding:.42em .6em;text-align:start;vertical-align:top}
+.tbl .al-r{text-align:end;font-variant-numeric:tabular-nums}
+.tbl .al-c{text-align:center}
+.cap,.sheet-body figcaption{font-size:.88em;line-height:1.35}
+.cap{margin-bottom:.55em}
+.cap-n{font-weight:700;margin-inline-end:.6em}
+.cap-t{display:inline}
+.fig{break-inside:avoid}
+.fig-img img{display:block;max-width:100%;height:auto;max-height:150mm;margin-inline:auto}
+.fig-img svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:.6em}
+.fig-src{display:block;margin-top:.15em;color:var(--muted);font-size:.92em}
+.chart text{font-family:var(--f-body);fill:var(--muted);font-size:11px}
+.chart .val{fill:var(--ink);font-weight:600;font-size:11px}
+.chart .unit{font-style:italic}
+.chart .lab{fill:var(--ink)}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--ink);stroke-width:1.2}
+.chart .bar.s0,.chart .sw.s0,.chart .dot.s0{fill:var(--c0)}
+.chart .bar.s1,.chart .sw.s1,.chart .dot.s1{fill:var(--c1)}
+.chart .bar.s2,.chart .sw.s2,.chart .dot.s2{fill:var(--c2)}
+.chart .bar.s3,.chart .sw.s3,.chart .dot.s3{fill:var(--c3)}
+.chart .line{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart .line.s0{stroke:var(--c0)}.chart .line.s1{stroke:var(--c1)}.chart .line.s2{stroke:var(--c2)}.chart .line.s3{stroke:var(--c3)}
+.chart .dot{stroke:var(--paper,#fff);stroke-width:1.5}
+pre.code{font-family:var(--f-mono);font-size:.78em;line-height:1.5;padding:.8em 1em;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;hyphens:none}
+pre.code code{font-size:1em;letter-spacing:0}
+.pagebreak{height:0;margin:0!important}
+
+/* Contents */
+.toc-item{display:flex;align-items:baseline;gap:.55em;text-decoration:none;color:inherit;margin-bottom:.5em}
+.toc-item .tn{flex:none;min-width:2.3em}
+.toc-item .tt{flex:0 1 auto;min-width:0}
+.toc-item .tl{flex:1 1 1.5em;min-width:1em;border-bottom:1px dotted currentColor;opacity:.38;transform:translateY(-.28em)}
+.toc-item .pg{flex:none;min-width:1.8em;text-align:end;font-variant-numeric:tabular-nums}
+.toc-item.l2{padding-inline-start:2.3em}
+.toc-item.l3{padding-inline-start:4.6em}
+.toc-item.lf .tn{min-width:5.2em}
+
+/* Highlights, keywords */
+.highlights{display:grid;grid-template-columns:repeat(var(--hn,3),1fr);gap:.9em}
+.highlights.n1{--hn:1}.highlights.n2{--hn:2}.highlights.n3{--hn:3}.highlights.n4{--hn:4}
+.hl{display:flex;flex-direction:column;gap:.25em}
+.hl-v{display:block;overflow-wrap:anywhere}
+
+/* Back links are for screens */
+a.back{text-decoration:none;color:var(--accent);font-size:.9em}
+
+/* Screen: a page fitted to a narrow window is scaled by the script; here only the preview row */
+html[data-preview] body{background:#e7e9ee}
+html[data-preview] #wp-pages{flex-direction:row;align-items:flex-start;gap:16px;padding:12px;justify-content:flex-start}
+
+@media print{
+  html,body{width:var(--pw);background:none!important;min-height:0}
+  #wp-pages{display:block!important;padding:0!important;gap:0;zoom:1!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  a.back{display:none}
+  html[data-preview] #wp-pages{display:flex!important}
+}
+
+
+.theme-civic{--paper:#fff;--ink:#0b0c0c;--muted:#454a4f;--rule:#b1b4b6;--tint:#f3f2f1;--accent:#00573c;--link:#003f8a;--yel:#ffdd00;
+  --c0:#00573c;--c1:#1d70b8;--c2:#b58840;--c3:#6f3c8a;
+  --f-head:"Atkinson Hyperlegible","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;--f-body:var(--f-head);--f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --mt:27mm;--mb:25mm;--mx:23mm;--fs:11pt;--lh:1.55;--hy:12mm;--fy:11mm;--gap:.95em}
+.theme-civic .sheet-body{hyphens:manual;-webkit-hyphens:manual}
+.theme-civic .run-head{font-size:8.6pt;color:var(--muted);padding-bottom:2.4mm;border-bottom:2px solid var(--ink)}
+.theme-civic .rh-l{font-weight:700;color:var(--ink)}
+.theme-civic .run-foot{font-size:9pt;color:var(--ink);padding-top:2.4mm;border-top:2px solid var(--ink)}
+.theme-civic .rf-r{font-weight:700}
+.theme-civic .rf-r b{font-weight:700}
+
+.theme-civic .cover{background:#fff;color:var(--ink)}
+.theme-civic .cover-art i{position:absolute;display:block}
+.theme-civic .cover-art i:nth-child(1){left:0;right:0;top:0;height:30mm;background:var(--ink)}
+.theme-civic .cover-art i:nth-child(2){left:0;right:0;top:30mm;height:3.6mm;background:var(--yel)}
+.theme-civic .cover-art i:nth-child(3){left:22mm;width:34mm;top:86mm;height:3.4mm;background:var(--accent)}
+.theme-civic .cover-in{padding:0 22mm 22mm}
+.theme-civic .cv-top{height:30mm;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.theme-civic .cv-org{font-size:13pt;font-weight:700}
+.theme-civic .cv-kicker{font-size:9.6pt;color:var(--yel);margin-top:1mm;font-weight:700}
+.theme-civic .cv-mid{margin-top:auto;margin-bottom:auto;padding-top:46mm}
+.theme-civic .cv-title{font-size:38pt;line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.theme-civic .cv-sub{margin-top:8mm;font-size:16pt;line-height:1.35;color:var(--muted)}
+.theme-civic .cv-bot{display:flex;flex-direction:column;gap:6mm}
+.theme-civic .cv-label{display:block;font-size:9.6pt;font-weight:700;margin-bottom:1mm}
+.theme-civic .cv-authors span:not(.cv-label){display:block;font-size:11.5pt;line-height:1.5}
+.theme-civic .cv-meta{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.theme-civic .cv-meta div{display:flex;gap:6mm;padding-block:2.2mm;border-bottom:1px solid var(--rule)}
+.theme-civic .cv-meta dt{width:30mm;font-weight:700;font-size:10.5pt}
+.theme-civic .cv-meta dd{font-size:10.5pt}
+.theme-civic .cv-disc{font-size:9.2pt;line-height:1.5;color:var(--muted);border-inline-start:4mm solid var(--yel);padding:2mm 0 2mm 4mm}
+
+.theme-civic .front-title{font-size:26pt;line-height:1.12;font-weight:700;margin-bottom:.7em;padding-top:.5em;border-top:6px solid var(--accent)}
+.theme-civic h1.chap{font-size:25pt;line-height:1.12;font-weight:700;margin:1.7em 0 .6em;padding-top:.5em;border-top:6px solid var(--accent)}
+.theme-civic h1.chap .hn{margin-inline-end:.45em}
+.theme-civic h1.chap .hn::after{content:"."}
+.theme-civic h2.sec{font-size:17pt;line-height:1.2;font-weight:700;margin:1.55em 0 .5em}
+.theme-civic h2.sec .hn,.theme-civic h3.sub .hn{margin-inline-end:.5em}
+.theme-civic h3.sub{font-size:13pt;font-weight:700;margin:1.3em 0 .4em}
+.theme-civic h4{font-size:11pt;font-weight:700;margin:1.1em 0 .3em;color:var(--muted)}
+.theme-civic .sheet-body>h1.chap:first-child{margin-top:0}
+
+.theme-civic p.abs{font-size:13pt;line-height:1.5}
+.theme-civic p.kw{font-size:10pt}
+.theme-civic .kw-l{font-weight:700;margin-inline-end:.7em}
+.theme-civic .highlights{margin-bottom:1.5em;gap:5mm}
+.theme-civic .hl{border-inline-start:6px solid var(--accent);padding:1mm 0 1mm 4mm}
+.theme-civic .hl-v{font-size:26pt;font-weight:700;line-height:1.05;color:var(--accent)}
+.theme-civic .hl-l{font-size:10pt;line-height:1.3}
+
+.theme-civic .toc-item{font-size:11.2pt;margin-bottom:.45em}
+.theme-civic .toc-item.l1{font-weight:700;margin-top:.9em}
+.theme-civic .toc-item.l2{font-size:10.6pt}
+.theme-civic .toc-item .tl{opacity:.6}
+.theme-civic .toc-item.lf{font-size:10.2pt}
+.theme-civic .toc-sub{font-size:15pt;font-weight:700;margin:1.6em 0 .6em}
+
+.theme-civic blockquote.pull{font-size:17pt;line-height:1.3;font-weight:700;padding:3mm 0 3mm 6mm;border-inline-start:6mm solid var(--accent);margin-block:1.3em}
+.theme-civic blockquote.pull footer{font-size:10pt;font-weight:400;margin-top:2mm;color:var(--muted)}
+.theme-civic blockquote.pull footer::before{content:"\2014\00a0"}
+.theme-civic blockquote.quote{padding-inline-start:6mm;border-inline-start:5mm solid var(--rule)}
+.theme-civic blockquote.quote footer{font-size:.9em;color:var(--muted);margin-top:.3em}
+.theme-civic blockquote.quote footer::before{content:"\2014\00a0"}
+.theme-civic .callout{border-inline-start:6mm solid var(--rule);padding:1mm 0 1mm 5mm;margin-block:1.1em}
+.theme-civic .callout>*+*{margin-top:.5em}
+.theme-civic .callout-title{font-weight:700;font-size:11.5pt}
+.theme-civic .callout-note{border-inline-start-color:#1d70b8}
+.theme-civic .callout-tip{border-inline-start-color:var(--accent)}
+.theme-civic .callout-key{border:5px solid var(--accent);padding:4mm 5mm}
+.theme-civic .callout-warning{border:5px solid var(--ink);background:var(--yel);padding:4mm 5mm}
+
+.theme-civic .tbl .cap,.theme-civic .fig figcaption{font-size:10pt;line-height:1.4}
+.theme-civic .cap-n{font-weight:700}
+.theme-civic .cap-n::after{content:":"}
+.theme-civic .tbl table{font-size:10pt;border-top:2px solid var(--ink)}
+.theme-civic .tbl th{font-weight:700;border-bottom:2px solid var(--ink);padding-block:.5em;vertical-align:bottom}
+.theme-civic .tbl td{border-bottom:1px solid var(--rule);padding-block:.5em}
+.theme-civic .fig figcaption{margin-top:.6em}
+.theme-civic pre.code{background:var(--tint);border:1px solid var(--rule);font-size:.8em}
+.theme-civic .endnote,.theme-civic .ref{display:flex;gap:.8em;font-size:10pt;line-height:1.5;margin-bottom:.5em}
+.theme-civic .en,.theme-civic .rn{flex:none;min-width:2.3em;font-weight:700}
+
+</style>
+</head>
+<body class="theme-civic">
+<noscript><p class="nojs">This report lays out its pages with a small script. Turn on JavaScript to see the pages, then print or save as PDF.</p></noscript>
+<div id="wp-src">
+<section class="cover" data-kind="cover" aria-label="Operations Review">
+<div class="cover-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cover-in">
+<div class="cv-top"><p class="cv-org" dir="auto">Thistledown Community Food Bank</p><p class="cv-kicker" dir="auto">Review · Committee paper</p></div>
+<div class="cv-mid"><h1 class="cv-title" dir="auto">Operations Review</h1><p class="cv-sub" dir="auto">How Thistledown Community Food Bank handles food from door to parcel</p></div>
+<div class="cv-bot"><div class="cv-authors"><span class="cv-label">Prepared by</span><span dir="auto">Priya Anselm, Review lead</span></div><dl class="cv-meta"><div><dt>Date</dt><dd dir="auto">May 2027</dd></div><div><dt>Version</dt><dd dir="auto">1.0</dd></div></dl><p class="cv-disc" dir="auto">A fictional review written to show the whitepaper-md engine. The food bank, its people and every number are invented sample data.</p></div>
+</div>
+</section>
+<h1 class="front-title" id="abstract" data-keep="1" data-break="before" data-run="Abstract"><span class="ht">Abstract</span></h1>
+<div class="highlights n3"><div class="hl"><span class="hl-v" dir="auto">78%</span><span class="hl-l" dir="auto">of incoming food packed (sample)</span></div><div class="hl"><span class="hl-v" dir="auto">5%</span><span class="hl-l" dir="auto">discarded (sample)</span></div><div class="hl"><span class="hl-v" dir="auto">2 h</span><span class="hl-l" dir="auto">a week saved by one date check (sample)</span></div></div>
+<p class="abs" dir="auto">This review follows food through the Thistledown Community Food Bank, from receiving to parcel. It finds a well-run service with three places to save volunteer time and cut waste: sorting, date checks and stock rotation. It makes four recommendations, each with an owner. All numbers are sample data, and the food bank is fictional.</p>
+<p class="kw" dir="auto"><span class="kw-l">Keywords</span> food bank<span class="kw-s"> · </span>operations<span class="kw-s"> · </span>volunteers</p>
+<h1 class="front-title" id="toc" data-keep="1" data-break="before" data-run="Contents"><span class="ht">Contents</span></h1>
+<a class="toc-item l1" href="#summary-of-findings"><span class="tn">1</span><span class="tt" dir="auto">Summary of findings</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="summary-of-findings">00</span></a>
+<a class="toc-item l2" href="#what-we-looked-at"><span class="tn">1.1</span><span class="tt" dir="auto">What we looked at</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="what-we-looked-at">00</span></a>
+<a class="toc-item l1" href="#how-the-food-bank-works"><span class="tn">2</span><span class="tt" dir="auto">How the food bank works</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="how-the-food-bank-works">00</span></a>
+<a class="toc-item l2" href="#opening-hours-and-volunteers"><span class="tn">2.1</span><span class="tt" dir="auto">Opening hours and volunteers</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="opening-hours-and-volunteers">00</span></a>
+<a class="toc-item l2" href="#where-food-goes"><span class="tn">2.2</span><span class="tt" dir="auto">Where food goes</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="where-food-goes">00</span></a>
+<a class="toc-item l1" href="#findings"><span class="tn">3</span><span class="tt" dir="auto">Findings</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="findings">00</span></a>
+<a class="toc-item l2" href="#finding-1-sorting-is-the-slowest-step"><span class="tn">3.1</span><span class="tt" dir="auto">Finding 1: sorting is the slowest step</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="finding-1-sorting-is-the-slowest-step">00</span></a>
+<a class="toc-item l2" href="#finding-2-dates-are-checked-twice"><span class="tn">3.2</span><span class="tt" dir="auto">Finding 2: dates are checked twice</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="finding-2-dates-are-checked-twice">00</span></a>
+<a class="toc-item l2" href="#finding-3-waste-is-small-but-avoidable"><span class="tn">3.3</span><span class="tt" dir="auto">Finding 3: waste is small but avoidable</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="finding-3-waste-is-small-but-avoidable">00</span></a>
+<a class="toc-item l1" href="#recommendations"><span class="tn">4</span><span class="tt" dir="auto">Recommendations</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="recommendations">00</span></a>
+<a class="toc-item l2" href="#who-does-what"><span class="tn">4.1</span><span class="tt" dir="auto">Who does what</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="who-does-what">00</span></a>
+<a class="toc-item l1" href="#next-steps"><span class="tn">5</span><span class="tt" dir="auto">Next steps</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="next-steps">00</span></a>
+<h2 class="toc-sub" data-keep="1">Figures</h2>
+<a class="toc-item lf" href="#fig-flow"><span class="tn">Figure 1</span><span class="tt" dir="auto">Share of incoming food by outcome, in percent</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="fig-flow">00</span></a>
+<h2 class="toc-sub" data-keep="1">Tables</h2>
+<a class="toc-item lf" href="#tbl-shifts"><span class="tn">Table 1</span><span class="tt" dir="auto">Weekly shifts and volunteers, sample data</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="tbl-shifts">00</span></a>
+<div class="pagebreak" data-break="before"></div>
+<h1 class="chap" id="summary-of-findings" data-keep="1" data-run="Summary of findings"><span class="hn">1</span><span class="ht">Summary of findings</span></h1>
+<p dir="auto">This review looks at how the Thistledown Community Food Bank runs from the moment a donation arrives to the moment a parcel leaves. It is based on a four-week observation period. All numbers are sample data.</p>
+<p dir="auto">The review found that the food bank is well run and well loved. It also found three places where small changes would save volunteer time and cut waste.</p>
+<aside class="callout callout-note" dir="auto"><p class="callout-title">About this document</p><p dir="auto">This is a fictional review written to show the whitepaper-md engine. The food bank, its staff and its numbers are invented.</p></aside>
+<h2 class="sec" id="what-we-looked-at" data-keep="1"><span class="hn">1.1</span><span class="ht">What we looked at</span></h2>
+<p dir="auto">We watched four parts of the operation: receiving, sorting, storage and parcel packing. We spoke to volunteers on each shift. We did not interview people who use the service.</p>
+<h1 class="chap" id="how-the-food-bank-works" data-keep="1" data-run="How the food bank works"><span class="hn">2</span><span class="ht">How the food bank works</span></h1>
+<p dir="auto">Food arrives on Monday, Wednesday and Friday. Volunteers weigh it, check dates, and sort it into shelves by type. On Tuesday and Thursday afternoons, other volunteers pack parcels for pickup.</p>
+<h2 class="sec" id="opening-hours-and-volunteers" data-keep="1"><span class="hn">2.1</span><span class="ht">Opening hours and volunteers</span></h2>
+<p dir="auto"><a class="xref" href="#tbl-shifts">Table 1</a> shows the weekly pattern.</p>
+<div class="tbl" id="tbl-shifts"><p class="cap"><span class="cap-n">Table 1</span><span class="cap-t" dir="auto">Weekly shifts and volunteers, sample data</span></p><table><thead><tr><th class="al-l" scope="col" dir="auto">Shift</th><th class="al-l" scope="col" dir="auto">Day</th><th class="al-r" scope="col" dir="auto">Volunteers</th><th class="al-l" scope="col" dir="auto">Main task</th></tr></thead><tbody><tr><td class="al-l" dir="auto">Receiving</td><td class="al-l" dir="auto">Mon, Wed, Fri</td><td class="al-r" dir="auto">4</td><td class="al-l" dir="auto">Weigh and check dates</td></tr><tr><td class="al-l" dir="auto">Sorting</td><td class="al-l" dir="auto">Mon, Wed, Fri</td><td class="al-r" dir="auto">6</td><td class="al-l" dir="auto">Shelve by food type</td></tr><tr><td class="al-l" dir="auto">Packing</td><td class="al-l" dir="auto">Tue, Thu</td><td class="al-r" dir="auto">8</td><td class="al-l" dir="auto">Build parcels</td></tr><tr><td class="al-l" dir="auto">Pickup</td><td class="al-l" dir="auto">Tue, Thu</td><td class="al-r" dir="auto">3</td><td class="al-l" dir="auto">Hand over parcels</td></tr></tbody></table></div>
+<h2 class="sec" id="where-food-goes" data-keep="1"><span class="hn">2.2</span><span class="ht">Where food goes</span></h2>
+<p dir="auto">Most of what comes in goes out as parcels. A smaller share is set aside because it has passed its date or is damaged. <a class="xref" href="#fig-flow">Figure 1</a> shows the split.</p>
+<figure class="fig" id="fig-flow"><div class="fig-img"><svg class="chart" viewBox="0 0 640 152" role="img" aria-label="Share of incoming food by outcome, in percent" xmlns="http://www.w3.org/2000/svg"><title>Share of incoming food by outcome, in percent</title><line class="grid" x1="150" y1="18" x2="150" y2="126"/><text class="ax" x="150" y="142" text-anchor="middle">0</text><line class="grid" x1="259" y1="18" x2="259" y2="126"/><text class="ax" x="259" y="142" text-anchor="middle">25</text><line class="grid" x1="368" y1="18" x2="368" y2="126"/><text class="ax" x="368" y="142" text-anchor="middle">50</text><line class="grid" x1="477" y1="18" x2="477" y2="126"/><text class="ax" x="477" y="142" text-anchor="middle">75</text><line class="grid" x1="586" y1="18" x2="586" y2="126"/><text class="ax" x="586" y="142" text-anchor="middle">100</text><text class="ax lab" x="142" y="35" text-anchor="end">Packed into parcels</text><rect class="bar s0" x="150" y="22" width="340.1" height="16" rx="1.5"/><text class="val" x="495.1" y="34.5">78</text><text class="ax lab" x="142" y="61" text-anchor="end">Held for next week</text><rect class="bar s0" x="150" y="48" width="39.2" height="16" rx="1.5"/><text class="val" x="194.2" y="60.5">9</text><text class="ax lab" x="142" y="87" text-anchor="end">Shared with partners</text><rect class="bar s0" x="150" y="74" width="34.9" height="16" rx="1.5"/><text class="val" x="189.9" y="86.5">8</text><text class="ax lab" x="142" y="113" text-anchor="end">Discarded</text><rect class="bar s0" x="150" y="100" width="21.8" height="16" rx="1.5"/><text class="val" x="176.8" y="112.5">5</text><text class="ax unit" x="636" y="7" text-anchor="end">percent</text></svg></div><figcaption><span class="cap-n">Figure 1</span><span class="cap-t" dir="auto">Share of incoming food by outcome, in percent</span><span class="fig-src" dir="auto">Sample data for illustration.</span></figcaption></figure>
+<h1 class="chap" id="findings" data-keep="1" data-run="Findings"><span class="hn">3</span><span class="ht">Findings</span></h1>
+<h2 class="sec" id="finding-1-sorting-is-the-slowest-step" data-keep="1"><span class="hn">3.1</span><span class="ht">Finding 1: sorting is the slowest step</span></h2>
+<p dir="auto">Sorting takes longer than any other task. Volunteers often search for space, and the shelves have no clear labels. A labelled shelf plan would cut the search time.</p>
+<h2 class="sec" id="finding-2-dates-are-checked-twice" data-keep="1"><span class="hn">3.2</span><span class="ht">Finding 2: dates are checked twice</span></h2>
+<p dir="auto">Receiving volunteers check dates, and sorting volunteers check them again. Checking once, and marking the box, would save about two hours a week.</p>
+<h2 class="sec" id="finding-3-waste-is-small-but-avoidable" data-keep="1"><span class="hn">3.3</span><span class="ht">Finding 3: waste is small but avoidable</span></h2>
+<p dir="auto">Five in every hundred items were discarded. Most had been stored behind newer stock. Rotating stock each week would help.</p>
+<aside class="callout callout-warning" dir="auto"><p class="callout-title">Food safety</p><p dir="auto">Do not change the date-check rule without advice from the local environmental health officer. A second check is only worth dropping if the first one is recorded.</p></aside>
+<h1 class="chap" id="recommendations" data-keep="1" data-run="Recommendations"><span class="hn">4</span><span class="ht">Recommendations</span></h1>
+<ol class="md"><li>Print a labelled shelf plan and fix it to the wall by the door.</li><li>Mark each box with the date check at receiving, and drop the second check.</li><li>Move older stock to the front each Friday.</li><li>Review these steps again in three months.</li></ol>
+<h2 class="sec" id="who-does-what" data-keep="1"><span class="hn">4.1</span><span class="ht">Who does what</span></h2>
+<div class="tbl"><table><thead><tr><th class="al-l" scope="col" dir="auto">Action</th><th class="al-l" scope="col" dir="auto">Owner</th><th class="al-l" scope="col" dir="auto">By when</th></tr></thead><tbody><tr><td class="al-l" dir="auto">Shelf plan</td><td class="al-l" dir="auto">Sorting lead</td><td class="al-l" dir="auto">End of month</td></tr><tr><td class="al-l" dir="auto">Date marking</td><td class="al-l" dir="auto">Receiving lead</td><td class="al-l" dir="auto">Next shift</td></tr><tr><td class="al-l" dir="auto">Weekly rotation</td><td class="al-l" dir="auto">Friday team</td><td class="al-l" dir="auto">Ongoing</td></tr></tbody></table></div>
+<h1 class="chap" id="next-steps" data-keep="1" data-run="Next steps"><span class="hn">5</span><span class="ht">Next steps</span></h1>
+<p dir="auto">The committee should discuss this review at its next meeting and agree an owner for each action. A short follow-up observation in three months would show whether the changes worked.</p>
+</div>
+<div id="wp-pages" aria-label="Operations Review"></div>
+<script type="application/json" id="wp-cfg">{"labels":{"page":"Page","of":"of","continued":"continued"},"runningTitle":"Operations Review","footer":"Thistledown Community Food Bank · Version 1.0","preview":false}</script>
+<script>(function(){var run=function paginateClient() {
+  var doc = document;
+  var cfgEl = doc.getElementById('wp-cfg');
+  var src = doc.getElementById('wp-src');
+  var host = doc.getElementById('wp-pages');
+  if (!cfgEl || !host || (!src && !window.__wpMaster)) return;
+  var cfg = JSON.parse(cfgEl.textContent);
+  var L = cfg.labels || {};
+  // Keep a pristine copy of the source: later passes (after fonts load) start from it.
+  if (!window.__wpMaster) window.__wpMaster = src.cloneNode(true);
+  var work = window.__wpMaster.cloneNode(true);
+  var queue = Array.prototype.slice.call(work.children);
+  host.style.zoom = '';
+  host.textContent = '';
+
+  var sheets = [];
+  var cur = null;
+  var overflow = false;
+
+  function el(tag, cls, text) {
+    var e = doc.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function newSheet(kind) {
+    var s = el('section', 'sheet sheet--' + kind);
+    var body = el('div', 'sheet-body');
+    var info = { el: s, body: body, kind: kind, rhr: null, pn: null, total: null };
+    if (kind !== 'cover') {
+      var head = el('header', 'run-head');
+      head.appendChild(el('span', 'rh-l', cfg.runningTitle || ''));
+      info.rhr = el('span', 'rh-r', '');
+      head.appendChild(info.rhr);
+      var foot = el('footer', 'run-foot');
+      foot.appendChild(el('span', 'rf-l', cfg.footer || ''));
+      var pg = el('span', 'rf-r');
+      pg.appendChild(el('span', 'pl', L.page || 'Page'));
+      pg.appendChild(doc.createTextNode(' '));
+      info.pn = el('b', 'pn', '');
+      pg.appendChild(info.pn);
+      pg.appendChild(doc.createTextNode(' '));
+      pg.appendChild(el('span', 'po', L.of || 'of'));
+      pg.appendChild(doc.createTextNode(' '));
+      info.total = el('b', 'pt', '');
+      pg.appendChild(info.total);
+      foot.appendChild(pg);
+      s.appendChild(head);
+      s.appendChild(foot);
+    }
+    s.appendChild(body);
+    host.appendChild(s);
+    sheets.push(info);
+    return info;
+  }
+
+  function fits(body) {
+    return body.scrollHeight <= body.clientHeight + 1;
+  }
+
+  function lineHeightOf(node) {
+    var cs = getComputedStyle(node);
+    var lh = parseFloat(cs.lineHeight);
+    return lh > 0 ? lh : parseFloat(cs.fontSize) * 1.4;
+  }
+
+  // Keep the text from [0, offset) ("head") or [offset, end) ("tail") of a deep clone.
+  function cutClone(node, offset, side) {
+    var clone = node.cloneNode(true);
+    var walker = doc.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
+    var pos = 0;
+    var kill = [];
+    var t;
+    while ((t = walker.nextNode())) {
+      var start = pos;
+      var end = pos + t.nodeValue.length;
+      pos = end;
+      if (side === 'head') {
+        if (start >= offset) kill.push(t);
+        else if (end > offset) t.nodeValue = t.nodeValue.slice(0, offset - start);
+      } else if (end <= offset) kill.push(t);
+      else if (start < offset) t.nodeValue = t.nodeValue.slice(offset - start);
+    }
+    kill.forEach(function (n) {
+      var p = n.parentNode;
+      p.removeChild(n);
+      while (p !== clone && !p.firstChild && !p.hasAttribute('data-keep-empty')) {
+        var up = p.parentNode;
+        up.removeChild(p);
+        p = up;
+      }
+    });
+    if (side === 'tail') clone.removeAttribute('id');
+    return clone;
+  }
+
+  // Binary search for the largest head (1..count) that still fits on the current sheet.
+  function splitUnits(count, build, minHead, minTail) {
+    var lo = minHead;
+    var hi = count - minTail;
+    var best = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      var parts = build(mid);
+      cur.body.appendChild(parts.head);
+      var ok = fits(cur.body);
+      cur.body.removeChild(parts.head);
+      if (ok) {
+        best = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    return best ? build(best) : null;
+  }
+
+  function splitText(p) {
+    var text = p.textContent;
+    if (text.length < 160) return null;
+    var cands = [];
+    for (var i = 1; i < text.length - 1; i++) if (/\s/.test(text.charAt(i - 1)) && !/\s/.test(text.charAt(i))) cands.push(i);
+    var lh = lineHeightOf(p);
+    var lo = 0;
+    var hi = cands.length - 1;
+    var best = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      var h = cutClone(p, cands[mid], 'head');
+      cur.body.appendChild(h);
+      var ok = fits(cur.body);
+      cur.body.removeChild(h);
+      if (ok) {
+        best = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    // Keep two lines at the foot of the sheet and two at the top of the next (no orphans or widows).
+    for (var guard = 0; best >= 0 && guard < 40; guard++) {
+      var head = cutClone(p, cands[best], 'head');
+      var tail = cutClone(p, cands[best], 'tail');
+      cur.body.appendChild(head);
+      var hh = head.offsetHeight;
+      cur.body.removeChild(head);
+      cur.body.appendChild(tail);
+      var th = tail.offsetHeight;
+      cur.body.removeChild(tail);
+      if (hh < lh * 1.9) return null;
+      if (th >= lh * 1.9) return { head: head, tail: tail };
+      best--;
+    }
+    return null;
+  }
+
+  function splitList(list) {
+    var kids = Array.prototype.slice.call(list.children);
+    var isOl = list.tagName === 'OL';
+    var first = isOl ? parseInt(list.getAttribute('start') || '1', 10) : 1;
+    return splitUnits(kids.length, function (k) {
+      var head = list.cloneNode(false);
+      var tail = list.cloneNode(false);
+      kids.forEach(function (li, i) {
+        (i < k ? head : tail).appendChild(li.cloneNode(true));
+      });
+      tail.removeAttribute('id');
+      if (isOl) tail.setAttribute('start', String(first + k));
+      return { head: head, tail: tail };
+    }, 1, 1);
+  }
+
+  function splitPre(pre) {
+    var lines = pre.textContent.split('\n');
+    if (lines.length < 6) return null;
+    return splitUnits(lines.length, function (k) {
+      var head = pre.cloneNode(false);
+      var tail = pre.cloneNode(false);
+      head.appendChild(el('code', '', lines.slice(0, k).join('\n')));
+      tail.appendChild(el('code', '', lines.slice(k).join('\n')));
+      tail.classList.add('cont');
+      return { head: head, tail: tail };
+    }, 3, 3);
+  }
+
+  function splitTable(box) {
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tbody tr'));
+    if (rows.length < 4) return null;
+    var capN = box.querySelector('.cap-n');
+    return splitUnits(rows.length, function (k) {
+      var head = box.cloneNode(true);
+      var tail = box.cloneNode(true);
+      head.querySelectorAll('tbody tr').forEach(function (tr, i) {
+        if (i >= k) tr.parentNode.removeChild(tr);
+      });
+      tail.querySelectorAll('tbody tr').forEach(function (tr, i) {
+        if (i < k) tr.parentNode.removeChild(tr);
+      });
+      tail.removeAttribute('id');
+      var cap = tail.querySelector('.cap');
+      if (cap) {
+        cap.className = 'cap cap-cont';
+        cap.textContent = '';
+        cap.appendChild(el('span', 'cap-n', (capN ? capN.textContent : '') + ' (' + (L.continued || 'continued') + ')'));
+      }
+      return { head: head, tail: tail };
+    }, 2, 2);
+  }
+
+  function split(item) {
+    var tag = item.tagName;
+    if (tag === 'P') return item.classList.contains('cap') ? null : splitText(item);
+    if (tag === 'UL' || tag === 'OL') return splitList(item);
+    if (tag === 'PRE') return splitPre(item);
+    if (tag === 'DIV' && item.classList.contains('tbl')) return splitTable(item);
+    return null;
+  }
+
+  function onlyKeep(body) {
+    for (var i = 0; i < body.children.length; i++) if (!body.children[i].hasAttribute('data-keep')) return false;
+    return true;
+  }
+
+  function put(item) {
+    for (var guard = 0; guard < 600; guard++) {
+      cur.body.appendChild(item);
+      if (fits(cur.body)) return;
+      cur.body.removeChild(item);
+      var parts = split(item);
+      if (parts) {
+        cur.body.appendChild(parts.head);
+        cur = newSheet('page');
+        item = parts.tail;
+        continue;
+      }
+      if (onlyKeep(cur.body)) {
+        // A fresh sheet and it still does not fit: keep it and report the overflow.
+        cur.body.appendChild(item);
+        overflow = true;
+        return;
+      }
+      var carry = [];
+      while (cur.body.children.length > 1 && cur.body.lastElementChild.hasAttribute('data-keep')) {
+        carry.unshift(cur.body.removeChild(cur.body.lastElementChild));
+      }
+      cur = newSheet('page');
+      carry.forEach(function (c) {
+        cur.body.appendChild(c);
+      });
+    }
+    overflow = true;
+  }
+
+  // ---- pass one: fill the sheets
+  var pendingBreak = false;
+  queue.forEach(function (item) {
+    if (item.getAttribute('data-kind') === 'cover') {
+      var c = newSheet('cover');
+      c.body.appendChild(item);
+      cur = null;
+      return;
+    }
+    if (item.classList.contains('pagebreak')) {
+      pendingBreak = true;
+      return;
+    }
+    var wants = pendingBreak || item.getAttribute('data-break') === 'before';
+    pendingBreak = false;
+    if (!cur || (wants && cur.body.children.length)) cur = newSheet('page');
+    put(item);
+  });
+
+  // ---- pass two: running titles, page numbers, contents
+  var total = sheets.length;
+  var run = '';
+  var pageOf = {};
+  sheets.forEach(function (s, i) {
+    var marks = s.body.querySelectorAll('[data-run]');
+    if (marks.length) run = marks[marks.length - 1].getAttribute('data-run');
+    if (s.rhr) s.rhr.textContent = run;
+    if (s.pn) s.pn.textContent = String(i + 1);
+    if (s.total) s.total.textContent = String(total);
+    s.el.setAttribute('data-page', String(i + 1));
+    var ids = s.el.querySelectorAll('[id]');
+    for (var k = 0; k < ids.length; k++) if (!(ids[k].id in pageOf)) pageOf[ids[k].id] = i + 1;
+  });
+  var nums = host.querySelectorAll('.pg[data-for]');
+  for (var n = 0; n < nums.length; n++) {
+    var pg = pageOf[nums[n].getAttribute('data-for')];
+    nums[n].textContent = pg ? String(pg) : '';
+  }
+
+  // The preview keeps the cover and the first chapter page; the numbers above stay true.
+  if (cfg.preview) {
+    var keepIdx = 0;
+    var firstChap = host.querySelector('h1.chap');
+    sheets.forEach(function (s, i) {
+      if (firstChap && s.el.contains(firstChap)) keepIdx = i;
+    });
+    sheets.forEach(function (s, i) {
+      if (i !== 0 && i !== keepIdx) host.removeChild(s.el);
+    });
+  }
+
+  // Remove the source, so every id exists once and #links reach the sheets.
+  if (src && src.parentNode) src.parentNode.removeChild(src);
+  var root = doc.documentElement;
+  root.setAttribute('data-pages', String(total));
+  root.setAttribute('data-fit', overflow ? 'overflow' : 'ok');
+  window.__wp = { pages: total, pageOf: pageOf };
+
+  // On a small screen, scale the sheets down so the reader sees a whole page width.
+  if (!cfg.preview && !window.__wpZoom) {
+    window.__wpZoom = true;
+    var setZoom = function () {
+      var first = host.firstElementChild;
+      if (!first) return;
+      host.style.zoom = '';
+      var w = first.offsetWidth;
+      var avail = doc.documentElement.clientWidth - 24;
+      host.style.zoom = w > avail ? String(avail / w) : '';
+    };
+    window.addEventListener('resize', setZoom);
+    window.__wpSetZoom = setZoom;
+  }
+  if (window.__wpSetZoom) window.__wpSetZoom();
+};
+var go=function(){try{run()}catch(e){document.documentElement.setAttribute('data-fit','error');console.error(e)}};
+go();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+window.addEventListener('load',go);})();</script>
+</body>
+</html>

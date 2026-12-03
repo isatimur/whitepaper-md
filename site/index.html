@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper · Turn Markdown and a little JSON into a whitepaper that looks published.</title>
+<meta name="description" content="Turn Markdown and a little JSON into a whitepaper that looks published. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/whitepaper-md/">
+<meta name="theme-color" content="#e9ecf1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whitepaper">
+<meta property="og:description" content="Turn Markdown and a little JSON into a whitepaper that looks published.">
+<meta property="og:url" content="https://isatimur.github.io/whitepaper-md/">
+<meta property="og:image" content="https://isatimur.github.io/whitepaper-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Whitepaper: three report covers fanned out beside the words Turn Markdown and a little JSON into a whitepaper that looks published.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="whitepaper-md home">whitepaper-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/whitepaper-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Open-source agent skill · zero-dependency CLI</p>
+        <h1>Turn Markdown and a little JSON into a whitepaper that <mark>looks published</mark>.</h1>
+        <p class="lede">Write the text in Markdown. Add a small JSON file for the title, authors and sources. Get a cover, a contents page with real page numbers, charts, call-outs, notes and a running footer, ready to print or save as PDF.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/cooperative-energy-crisp.html">Open a whitepaper</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/whitepaper-md render paper.json --out paper.html</code></p>
+      </div>
+      <div class="fan">
+        <a href="examples/cooperative-energy-lab.html"><img src="shots/lab-cover.jpg" width="1270" height="1797" alt="A whitepaper cover in the lab theme: a near-black page with a measurement grid, glowing rings and a lime rule under the title"></a>
+        <a href="examples/cooperative-energy-editorial.html"><img src="shots/editorial-cover.jpg" width="1270" height="1797" alt="A whitepaper cover in the editorial theme: a vermilion page, a huge black serif title and a black band for the authors"></a>
+        <a href="examples/cooperative-energy-crisp.html"><img src="shots/crisp-cover.jpg" width="1270" height="1797" alt="A whitepaper cover in the crisp theme: a bold navy title on white beside a navy block with a cobalt square"></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="pitch" aria-labelledby="pitch-title">
+    <div class="wrap">
+      <p class="runhead"><span id="pitch-title">The idea</span><i></i><span>p. 01</span></p>
+      <p class="big">A long report should look like it was set by a publisher, even when one person wrote it on a Tuesday.</p>
+      <ul class="facts">
+        <li><b>Plain files in.</b>A Markdown file and a JSON file. Both stay yours.</li>
+        <li><b>One file out.</b>A self-contained HTML file. Open it, print it or save it as PDF.</li>
+        <li><b>Numbers you can trust.</b>Every page number in the contents is checked against the real print layout.</li>
+        <li><b>No dependencies.</b>One Node script. Playwright is optional, for PDF export.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="runhead"><span id="how-title">How it works</span><i></i><span>p. 02</span></p>
+      <ol class="steps">
+        <li>
+          <h3>Write</h3>
+          <p>Put the text in Markdown. Use <code>#</code> for chapters and the engine numbers them. Add tables, charts, call-outs, notes and citations.</p>
+          <code>## Where we start
+Table: Portfolio {#tbl-portfolio}</code>
+        </li>
+        <li>
+          <h3>Describe</h3>
+          <p>A small JSON file holds the title, authors, abstract, key figures and sources. Your agent writes it with you and checks it.</p>
+          <code>{ "title": "Rooftops Together",
+  "body": "paper.md" }</code>
+        </li>
+        <li>
+          <h3>Render</h3>
+          <p>Pick a theme from a side-by-side preview. The engine lays out every page, fills in the contents and writes one file.</p>
+          <code>npx github:isatimur/whitepaper-md render paper.json</code>
+        </li>
+      </ol>
+      <p class="ask">“Turn my notes on the cycling study into a policy brief with a chart and a reference list.”</p>
+    </div>
+  </section>
+
+  <section class="pitch" aria-labelledby="has-title">
+    <div class="wrap">
+      <p class="runhead"><span id="has-title">What a published report has</span><i></i><span>p. 03</span></p>
+      <ul class="contents">
+        <li><span>Cover page</span><i></i><span>1</span></li>
+        <li><span>Abstract and key figures</span><i></i><span>2</span></li>
+        <li><span>Contents with page numbers</span><i></i><span>3</span></li>
+        <li><span>Numbered headings</span><i></i><span>4</span></li>
+        <li><span>Charts from a few lines of JSON</span><i></i><span>5</span></li>
+        <li><span>Tables that split cleanly</span><i></i><span>6</span></li>
+        <li><span>Pull quotes and call-outs</span><i></i><span>7</span></li>
+        <li><span>Notes, citations and references</span><i></i><span>8</span></li>
+        <li><span>Running header, “Page x of y”</span><i></i><span>9</span></li>
+        <li><span>A4 and US Letter</span><i></i><span>10</span></li>
+        <li><span>Any script, left to right or right to left</span><i></i><span>11</span></li>
+        <li><span>Escaped text, no raw HTML</span><i></i><span>12</span></li>
+      </ul>
+      <p class="proof">The list above is only a joke about contents pages. The real one is generated: the print check renders every example in every theme on A4 and Letter, prints each to PDF, and compares every page number in the contents with where the heading lands.</p>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="runhead"><span id="themes-title">Five themes</span><i></i><span>p. 04</span></p>
+      <p class="section-lede">Each theme has its own type, cover and layout. Every picture is a real page from the engine. Open one to read the whole paper.</p>
+      <div class="themes">
+        <figure>
+          <a class="shot" href="examples/cooperative-energy-crisp.html"><img src="shots/crisp-page.jpg" width="1270" height="1797" loading="lazy" alt="Crisp theme page: a huge cobalt chapter numeral, a navy table and a callout on white"></a>
+          <figcaption><b>crisp</b>Consulting report. Navy, cobalt and a heavy grotesque.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/cooperative-energy-journal.html"><img src="shots/journal-page.jpg" width="1270" height="1797" loading="lazy" alt="Journal theme page: justified serif text, small-caps headings and a booktabs table"></a>
+          <figcaption><b>journal</b>Academic paper. Justified serif, small caps, one oxblood accent.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/cooperative-energy-editorial.html"><img src="shots/editorial-page.jpg" width="1270" height="1797" loading="lazy" alt="Editorial theme page: a display serif headline, a red drop cap and a ruled table"></a>
+          <figcaption><b>editorial</b>Think-tank paper. Display serif, drop caps, huge pull quotes.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/cooperative-energy-lab.html"><img src="shots/lab-page.jpg" width="1270" height="1797" loading="lazy" alt="Lab theme page: a grotesque headline, mono labels and a black pull quote with a lime edge"></a>
+          <figcaption><b>lab</b>Technical report. Dark cover, mono labels, lime accent.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/cooperative-energy-civic.html"><img src="shots/civic-page.jpg" width="1270" height="1797" loading="lazy" alt="Civic theme page: a plain legible sans, a green rule above each heading and a bordered call-out"></a>
+          <figcaption><b>civic</b>Government plain. One legible family, green rules, a yellow bar.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pitch" id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="runhead"><span id="examples-title">Examples</span><i></i><span>p. 05</span></p>
+      <p class="section-lede">Five fictional reports. The organisations, the people and every number are invented sample data.</p>
+      <div class="examples">
+        <a href="examples/cooperative-energy-crisp.html"><img src="shots/ex-cooperative-energy.jpg" width="1270" height="1797" loading="lazy" alt="Cover of Rooftops Together, a fictional energy co-operative roadmap in the crisp theme"><b>Rooftops Together</b><span>Co-operative energy roadmap · crisp</span></a>
+        <a href="examples/city-cycling-editorial.html"><img src="shots/ex-city-cycling.jpg" width="1270" height="1797" loading="lazy" alt="Cover of Kerbs, Not Paint, a fictional city cycling study in the editorial theme"><b>Kerbs, Not Paint</b><span>City cycling study · editorial</span></a>
+        <a href="examples/open-source-sustainability-journal.html"><img src="shots/ex-open-source-sustainability.jpg" width="1306" height="1690" loading="lazy" alt="Title page of The Maintainer's Ledger, a fictional open-source paper in the journal theme on US Letter"><b>The Maintainer’s Ledger</b><span>Open-source paper · journal · Letter</span></a>
+        <a href="examples/food-bank-operations-civic.html"><img src="shots/ex-food-bank-operations.jpg" width="1270" height="1797" loading="lazy" alt="Cover of Operations Review, a fictional food bank review in the civic theme"><b>Operations Review</b><span>Food bank review · civic</span></a>
+        <a href="examples/museum-digitisation-lab.html"><img src="shots/ex-museum-digitisation.jpg" width="1270" height="1797" loading="lazy" alt="Cover of Every Object Seen, a fictional museum digitisation note in the lab theme"><b>Every Object Seen</b><span>Museum digitisation · lab</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="runhead"><span id="install-title">Install</span><i></i><span>p. 06</span></p>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/whitepaper-md
+/plugin install whitepaper-md@whitepaper-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/whitepaper-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/whitepaper-md render paper.json --out paper.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">whitepaper-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/whitepaper-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

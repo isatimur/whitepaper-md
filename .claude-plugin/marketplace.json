@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "whitepaper-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn Markdown and a little JSON into a whitepaper that looks published. Install via /plugin marketplace add isatimur/whitepaper-md or npx skills add isatimur/whitepaper-md.",
+  "plugins": [
+    {
+      "name": "whitepaper-md",
+      "source": "./",
+      "description": "whitepaper-md skill: Markdown plus a little JSON → validate → theme previews → one print-ready whitepaper with a contents page and page numbers.",
+      "homepage": "https://isatimur.github.io/whitepaper-md/",
+      "license": "MIT",
+      "keywords": ["whitepaper", "report", "markdown", "pdf", "agent-skill"]
+    }
+  ]
+}

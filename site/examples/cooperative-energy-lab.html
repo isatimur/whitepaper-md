@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooftops Together</title>
+<meta name="generator" content="whitepaper-md">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%;background:#cfd3d9}
+body{background:#cfd3d9;min-height:100vh}
+a{color:inherit}
+#wp-pages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0 56px}
+.nojs{max-width:40em;margin:2rem auto;padding:1rem;font:16px/1.5 system-ui,sans-serif;background:#fff}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--paper,#fff);color:var(--ink,#111);
+  box-shadow:0 1px 2px rgba(15,20,30,.12),0 14px 38px rgba(15,20,30,.18)}
+.sheet-body{position:absolute;top:var(--mt);bottom:var(--mb);left:var(--mx);right:var(--mx);overflow:hidden;
+  font-family:var(--f-body);font-size:var(--fs);line-height:var(--lh);color:var(--ink);font-kerning:normal;
+  font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  display:flow-root}
+.sheet--cover .sheet-body{inset:0;overflow:hidden}
+.sheet-body>*{margin-bottom:var(--gap,.8em)}
+.sheet-body>:last-child{margin-bottom:0}
+.sheet-body>:first-child{margin-top:0!important}
+.sheet-body p{orphans:2;widows:2}
+.sheet-body a{color:inherit}
+.run-head,.run-foot{font-family:var(--f-body);position:absolute;left:var(--mx);right:var(--mx);display:flex;justify-content:space-between;align-items:baseline;gap:1.2em;white-space:nowrap}
+.run-head{top:var(--hy,11mm)}
+.run-foot{bottom:var(--fy,10mm)}
+.run-head span,.run-foot>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rf-r{flex:none}
+.rf-r b{font-weight:inherit;font-variant-numeric:tabular-nums}
+
+/* Cover: themes draw it; these are the mechanics */
+.cover{position:absolute;inset:0;overflow:hidden}
+.cover-art{position:absolute;inset:0}
+.cover-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+
+/* Links, notes, citations */
+.sheet-body a.ext,.sheet-body a.xref,.sheet-body .cite a,.sheet-body a.url{color:var(--link,var(--accent));text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.16em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.sheet-body a.url{overflow-wrap:anywhere;font-size:.92em}
+.sheet-body .cite a{text-decoration:none}
+sup.fn{font-size:.7em;line-height:0;vertical-align:super;font-weight:600;margin-inline-start:.08em}
+sup.fn a{text-decoration:none;color:var(--accent)}
+del{opacity:.6}
+code{font-family:var(--f-mono);font-size:.88em;letter-spacing:-.01em}
+.sheet-body hr.rule{border:0;height:1px;background:var(--rule);margin-block:1.2em}
+
+/* Lists */
+ul.md{list-style:none}
+ul.md li{position:relative;padding-inline-start:1.4em}
+ul.md li::before{content:"";position:absolute;inset-inline-start:.25em;top:.62em;width:.32em;height:.32em;background:var(--accent);border-radius:50%}
+ol.md{padding-inline-start:1.7em}
+ol.md li{padding-inline-start:.25em}
+ol.md li::marker{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+ul.md li+li,ol.md li+li{margin-top:.28em}
+li>ul.md,li>ol.md{margin-top:.28em}
+
+/* Tables, figures, captions */
+.tbl{break-inside:avoid}
+.tbl table{width:100%;border-collapse:collapse;font-size:.88em;line-height:1.35}
+.tbl th,.tbl td{padding:.42em .6em;text-align:start;vertical-align:top}
+.tbl .al-r{text-align:end;font-variant-numeric:tabular-nums}
+.tbl .al-c{text-align:center}
+.cap,.sheet-body figcaption{font-size:.88em;line-height:1.35}
+.cap{margin-bottom:.55em}
+.cap-n{font-weight:700;margin-inline-end:.6em}
+.cap-t{display:inline}
+.fig{break-inside:avoid}
+.fig-img img{display:block;max-width:100%;height:auto;max-height:150mm;margin-inline:auto}
+.fig-img svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:.6em}
+.fig-src{display:block;margin-top:.15em;color:var(--muted);font-size:.92em}
+.chart text{font-family:var(--f-body);fill:var(--muted);font-size:11px}
+.chart .val{fill:var(--ink);font-weight:600;font-size:11px}
+.chart .unit{font-style:italic}
+.chart .lab{fill:var(--ink)}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--ink);stroke-width:1.2}
+.chart .bar.s0,.chart .sw.s0,.chart .dot.s0{fill:var(--c0)}
+.chart .bar.s1,.chart .sw.s1,.chart .dot.s1{fill:var(--c1)}
+.chart .bar.s2,.chart .sw.s2,.chart .dot.s2{fill:var(--c2)}
+.chart .bar.s3,.chart .sw.s3,.chart .dot.s3{fill:var(--c3)}
+.chart .line{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart .line.s0{stroke:var(--c0)}.chart .line.s1{stroke:var(--c1)}.chart .line.s2{stroke:var(--c2)}.chart .line.s3{stroke:var(--c3)}
+.chart .dot{stroke:var(--paper,#fff);stroke-width:1.5}
+pre.code{font-family:var(--f-mono);font-size:.78em;line-height:1.5;padding:.8em 1em;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;hyphens:none}
+pre.code code{font-size:1em;letter-spacing:0}
+.pagebreak{height:0;margin:0!important}
+
+/* Contents */
+.toc-item{display:flex;align-items:baseline;gap:.55em;text-decoration:none;color:inherit;margin-bottom:.5em}
+.toc-item .tn{flex:none;min-width:2.3em}
+.toc-item .tt{flex:0 1 auto;min-width:0}
+.toc-item .tl{flex:1 1 1.5em;min-width:1em;border-bottom:1px dotted currentColor;opacity:.38;transform:translateY(-.28em)}
+.toc-item .pg{flex:none;min-width:1.8em;text-align:end;font-variant-numeric:tabular-nums}
+.toc-item.l2{padding-inline-start:2.3em}
+.toc-item.l3{padding-inline-start:4.6em}
+.toc-item.lf .tn{min-width:5.2em}
+
+/* Highlights, keywords */
+.highlights{display:grid;grid-template-columns:repeat(var(--hn,3),1fr);gap:.9em}
+.highlights.n1{--hn:1}.highlights.n2{--hn:2}.highlights.n3{--hn:3}.highlights.n4{--hn:4}
+.hl{display:flex;flex-direction:column;gap:.25em}
+.hl-v{display:block;overflow-wrap:anywhere}
+
+/* Back links are for screens */
+a.back{text-decoration:none;color:var(--accent);font-size:.9em}
+
+/* Screen: a page fitted to a narrow window is scaled by the script; here only the preview row */
+html[data-preview] body{background:#e7e9ee}
+html[data-preview] #wp-pages{flex-direction:row;align-items:flex-start;gap:16px;padding:12px;justify-content:flex-start}
+
+@media print{
+  html,body{width:var(--pw);background:none!important;min-height:0}
+  #wp-pages{display:block!important;padding:0!important;gap:0;zoom:1!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  a.back{display:none}
+  html[data-preview] #wp-pages{display:flex!important}
+}
+
+
+.theme-lab{--paper:#fbfcfd;--ink:#10151c;--muted:#5d6876;--rule:#dde3ea;--tint:#eff2f6;--accent:#0a8f72;--link:#0a7f9c;--lime:#c6f432;--dark:#0a0d12;
+  --c0:#10151c;--c1:#0a8f72;--c2:#2aa5d8;--c3:#e8a21c;
+  --f-head:"Space Grotesk","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Hebrew","Noto Sans JP",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --mt:27mm;--mb:25mm;--mx:23mm;--fs:9.5pt;--lh:1.58;--hy:12mm;--fy:11mm;--gap:.85em}
+.theme-lab .run-head,.theme-lab .run-foot{font-family:var(--f-mono);font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.theme-lab .run-head{padding-bottom:2.4mm;border-bottom:1px solid var(--rule)}
+.theme-lab .rh-l::before{content:"";display:inline-block;width:1.6mm;height:1.6mm;background:var(--accent);margin-inline-end:2mm;vertical-align:.1mm}
+.theme-lab .rf-r b{color:var(--ink);font-weight:500}
+
+.theme-lab .cover{background:var(--dark);color:#e9eef5}
+.theme-lab .cover-art i{position:absolute;display:block}
+.theme-lab .cover-art i:nth-child(1){inset:0;background-image:linear-gradient(rgba(198,244,50,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(198,244,50,.07) 1px,transparent 1px);background-size:10mm 10mm;background-position:5mm 5mm}
+.theme-lab .cover-art i:nth-child(2){right:-22%;top:6%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.0) 0 18%,rgba(198,244,50,.5) 18.4%,rgba(198,244,50,0) 19.2%,rgba(42,165,216,0) 34%,rgba(42,165,216,.45) 34.4%,rgba(42,165,216,0) 35.2%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 50.4%,rgba(255,255,255,0) 51.2%,rgba(255,255,255,0) 66%,rgba(255,255,255,.12) 66.4%,rgba(255,255,255,0) 67.2%)}
+.theme-lab .cover-art i:nth-child(3){right:-22%;top:6%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 36%,rgba(198,244,50,.28),rgba(198,244,50,0) 38%)}
+.theme-lab .cover-art i:nth-child(4){left:16mm;top:16mm;width:7mm;height:7mm;border-left:1.5px solid var(--lime);border-top:1.5px solid var(--lime)}
+.theme-lab .cover-art i:nth-child(5){right:16mm;bottom:16mm;width:7mm;height:7mm;border-right:1.5px solid var(--lime);border-bottom:1.5px solid var(--lime)}
+.theme-lab .cover-in{padding:26mm 22mm 24mm}
+.theme-lab .cv-top{display:flex;justify-content:space-between;gap:6mm;font-family:var(--f-mono);font-size:8pt;letter-spacing:.14em;text-transform:uppercase}
+.theme-lab .cv-org{color:#e9eef5}
+.theme-lab .cv-kicker{color:var(--lime)}
+.theme-lab .cv-mid{margin-top:auto;margin-bottom:30mm}
+.theme-lab .cv-title{font-family:var(--f-head);font-size:48pt;line-height:1;font-weight:500;letter-spacing:-.035em;color:#fff;max-width:140mm}
+.theme-lab .cv-title::after{content:"";display:block;width:22mm;height:2.4mm;background:var(--lime);margin-top:9mm}
+.theme-lab .cv-sub{margin-top:8mm;font-size:13.5pt;line-height:1.4;color:#aab4c2;max-width:128mm;font-weight:400}
+.theme-lab .cv-bot{display:flex;flex-wrap:wrap;gap:5mm 14mm;align-items:flex-end;font-family:var(--f-mono)}
+.theme-lab .cv-label,.theme-lab .cv-meta dt{display:block;font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:1.4mm}
+.theme-lab .cv-authors span:not(.cv-label){display:block;font-size:9pt;line-height:1.55;color:#e9eef5}
+.theme-lab .cv-meta{display:flex;gap:10mm}
+.theme-lab .cv-meta dd{font-size:9pt;color:#e9eef5}
+.theme-lab .cv-disc{flex-basis:100%;font-family:var(--f-body);font-size:7.4pt;line-height:1.5;color:#7f8b9b;max-width:150mm;border-top:1px solid rgba(255,255,255,.14);padding-top:3mm}
+
+.theme-lab .front-title{font-family:var(--f-head);font-size:26pt;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin-bottom:.7em}
+.theme-lab .front-title::before{content:"//";display:block;font-family:var(--f-mono);font-size:9pt;letter-spacing:.1em;color:var(--accent);margin-bottom:3mm}
+.theme-lab h1.chap{font-family:var(--f-head);font-size:28pt;line-height:1.05;font-weight:500;letter-spacing:-.035em;margin:1.2em 0 .6em;padding-bottom:.5em;border-bottom:1px solid var(--ink)}
+.theme-lab h1.chap .hn{display:block;font-family:var(--f-mono);font-size:9pt;font-weight:500;letter-spacing:.1em;color:var(--accent);margin-bottom:4mm}
+.theme-lab h1.chap .hn::before{content:"\00a7\00a0"}
+.theme-lab h2.sec{font-family:var(--f-head);font-size:15pt;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:1.55em 0 .5em}
+.theme-lab h2.sec .hn,.theme-lab h3.sub .hn{font-family:var(--f-mono);font-size:.62em;font-weight:500;color:var(--accent);margin-inline-end:.8em;vertical-align:.15em}
+.theme-lab h3.sub{font-family:var(--f-head);font-size:11.5pt;font-weight:700;margin:1.3em 0 .4em}
+.theme-lab h4{font-family:var(--f-mono);font-size:7.6pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.2em 0 .3em}
+
+.theme-lab p.abs{font-size:11.2pt;line-height:1.58}
+.theme-lab p.kw{font-family:var(--f-mono);font-size:7.8pt;color:var(--muted)}
+.theme-lab .kw-l{color:var(--accent);margin-inline-end:.8em;text-transform:uppercase;letter-spacing:.12em}
+.theme-lab .highlights{margin-bottom:1.5em;gap:4mm}
+.theme-lab .hl{padding:4mm;background:var(--dark);color:#e9eef5;border-radius:2px;border-top:2px solid var(--lime)}
+.theme-lab .hl-v{font-family:var(--f-head);font-size:24pt;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--lime)}
+.theme-lab .hl-l{font-family:var(--f-mono);font-size:7pt;line-height:1.4;color:#aab4c2;margin-top:1.5mm}
+
+.theme-lab .toc-item{font-size:10pt;margin-bottom:.4em}
+.theme-lab .toc-item.l1{font-family:var(--f-head);font-weight:500;font-size:11.4pt;margin-top:.95em}
+.theme-lab .toc-item .tn{font-family:var(--f-mono);font-size:8.4pt;color:var(--accent)}
+.theme-lab .toc-item .pg{font-family:var(--f-mono);font-size:8.6pt}
+.theme-lab .toc-item.lf{font-size:9.2pt}
+.theme-lab .toc-sub{font-family:var(--f-head);font-size:13pt;font-weight:500;margin:1.6em 0 .6em}
+
+.theme-lab blockquote.pull{font-family:var(--f-head);font-size:19pt;line-height:1.2;font-weight:500;letter-spacing:-.025em;margin:1.4em 0;padding:5mm 6mm;background:var(--dark);color:#fff;border-inline-start:4px solid var(--lime)}
+.theme-lab blockquote.pull footer{margin-top:3mm;font-family:var(--f-mono);font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:400}
+.theme-lab blockquote.quote{padding-inline-start:5mm;border-inline-start:2px solid var(--rule);color:var(--muted)}
+.theme-lab blockquote.quote footer{font-family:var(--f-mono);font-size:.78em;margin-top:.3em}
+.theme-lab blockquote.quote footer::before{content:"\2014\00a0"}
+.theme-lab .callout{border:1px solid var(--ink);border-radius:2px;padding:4mm 5mm;margin-block:1.1em;background:#fff}
+.theme-lab .callout>*+*{margin-top:.5em}
+.theme-lab .callout-title{font-family:var(--f-mono);font-size:7.4pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.theme-lab .callout-title::before{content:"["}
+.theme-lab .callout-title::after{content:"]"}
+.theme-lab .callout-key{background:var(--dark);border-color:var(--dark);color:#e9eef5}
+.theme-lab .callout-key .callout-title{color:var(--lime)}
+.theme-lab .callout-key a{color:var(--lime)!important}
+.theme-lab .callout-warning{border-color:#c47f00;background:#fff8e8}
+.theme-lab .callout-warning .callout-title{color:#a86800}
+
+.theme-lab .tbl .cap,.theme-lab .fig figcaption{font-size:8.4pt;line-height:1.4;color:var(--muted)}
+.theme-lab .cap-n{font-family:var(--f-mono);font-weight:500;color:var(--accent);font-size:.92em;letter-spacing:.04em;text-transform:uppercase}
+.theme-lab .tbl table{font-size:8.6pt;border:1px solid var(--ink)}
+.theme-lab .tbl th{background:var(--ink);color:#fff;font-family:var(--f-mono);font-weight:500;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase}
+.theme-lab .tbl td{border-top:1px solid var(--rule)}
+.theme-lab .tbl tbody tr:nth-child(even) td{background:var(--tint)}
+.theme-lab .chart text{font-family:var(--f-mono);font-size:10px}
+.theme-lab pre.code{background:var(--dark);color:#d7e3f0;border-radius:2px;border-top:2px solid var(--lime);padding:1em 1.1em;font-size:.76em}
+.theme-lab code{background:var(--tint);padding:.05em .3em;border-radius:2px}
+.theme-lab pre.code code{background:none;padding:0}
+.theme-lab .endnote,.theme-lab .ref{display:flex;gap:.8em;font-size:8.6pt;line-height:1.5;margin-bottom:.5em}
+.theme-lab .en,.theme-lab .rn{flex:none;min-width:2.3em;font-family:var(--f-mono);color:var(--accent)}
+
+</style>
+</head>
+<body class="theme-lab">
+<noscript><p class="nojs">This report lays out its pages with a small script. Turn on JavaScript to see the pages, then print or save as PDF.</p></noscript>
+<div id="wp-src">
+<section class="cover" data-kind="cover" aria-label="Rooftops Together">
+<div class="cover-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cover-in">
+<div class="cv-top"><p class="cv-org" dir="auto">Brindle Valley Energy Co-operative</p><p class="cv-kicker" dir="auto">Whitepaper · Member edition</p></div>
+<div class="cv-mid"><h1 class="cv-title" dir="auto">Rooftops Together</h1><p class="cv-sub" dir="auto">A five-year roadmap for community solar at Brindle Valley Energy Co-operative</p></div>
+<div class="cv-bot"><div class="cv-authors"><span class="cv-label">Prepared by</span><span dir="auto">Imani Okoro, Head of Programmes</span><span dir="auto">Tomasz Wrenfield, Analyst</span></div><dl class="cv-meta"><div><dt>Date</dt><dd dir="auto">March 2027</dd></div><div><dt>Version</dt><dd dir="auto">1.0</dd></div></dl><p class="cv-disc" dir="auto">A fictional report written to show the whitepaper-md engine. The co-operative, the people and every number are invented sample data.</p></div>
+</div>
+</section>
+<h1 class="front-title" id="abstract" data-keep="1" data-break="before" data-run="Abstract"><span class="ht">Abstract</span></h1>
+<div class="highlights n3"><div class="hl"><span class="hl-v" dir="auto">3.8 MW</span><span class="hl-l" dir="auto">planned capacity in year five (sample)</span></div><div class="hl"><span class="hl-v" dir="auto">9</span><span class="hl-l" dir="auto">new community roofs (sample)</span></div><div class="hl"><span class="hl-v" dir="auto">£2.1 M</span><span class="hl-l" dir="auto">member loans raised (sample)</span></div></div>
+<p class="abs" dir="auto">Brindle Valley Energy Co-operative has eleven solar sites and a long waiting list of members who want to join the next one. This paper compares three ways to grow: new community roofs, shared storage and member loans. It recommends roofs and loans first, with storage in year three. It sets out a five-year plan in three stages, each ending in a members’ vote, and names the risks that could slow it down.</p>
+<p class="abs" dir="auto">All numbers are sample data. The co-operative is fictional.</p>
+<p class="kw" dir="auto"><span class="kw-l">Keywords</span> community energy<span class="kw-s"> · </span>solar<span class="kw-s"> · </span>co-operatives<span class="kw-s"> · </span>member finance</p>
+<h1 class="front-title" id="toc" data-keep="1" data-break="before" data-run="Contents"><span class="ht">Contents</span></h1>
+<a class="toc-item l1" href="#why-rooftops-why-now"><span class="tn">1</span><span class="tt" dir="auto">Why rooftops, why now</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="why-rooftops-why-now">00</span></a>
+<a class="toc-item l2" href="#where-we-start"><span class="tn">1.1</span><span class="tt" dir="auto">Where we start</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="where-we-start">00</span></a>
+<a class="toc-item l2" href="#what-members-want"><span class="tn">1.2</span><span class="tt" dir="auto">What members want</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="what-members-want">00</span></a>
+<a class="toc-item l1" href="#three-ways-to-grow"><span class="tn">2</span><span class="tt" dir="auto">Three ways to grow</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="three-ways-to-grow">00</span></a>
+<a class="toc-item l2" href="#route-a-more-community-roofs"><span class="tn">2.1</span><span class="tt" dir="auto">Route A: more community roofs</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="route-a-more-community-roofs">00</span></a>
+<a class="toc-item l2" href="#route-b-shared-storage"><span class="tn">2.2</span><span class="tt" dir="auto">Route B: shared storage</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="route-b-shared-storage">00</span></a>
+<a class="toc-item l2" href="#route-c-member-loans"><span class="tn">2.3</span><span class="tt" dir="auto">Route C: member loans</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="route-c-member-loans">00</span></a>
+<a class="toc-item l1" href="#delivering-the-plan"><span class="tn">3</span><span class="tt" dir="auto">Delivering the plan</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="delivering-the-plan">00</span></a>
+<a class="toc-item l2" href="#paying-for-it"><span class="tn">3.1</span><span class="tt" dir="auto">Paying for it</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="paying-for-it">00</span></a>
+<a class="toc-item l1" href="#risks-and-safeguards"><span class="tn">4</span><span class="tt" dir="auto">Risks and safeguards</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="risks-and-safeguards">00</span></a>
+<a class="toc-item l2" href="#what-we-will-report"><span class="tn">4.1</span><span class="tt" dir="auto">What we will report</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="what-we-will-report">00</span></a>
+<a class="toc-item l1" href="#next-steps"><span class="tn">5</span><span class="tt" dir="auto">Next steps</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="next-steps">00</span></a>
+<a class="toc-item l1" href="#notes"><span class="tn"></span><span class="tt" dir="auto">Notes</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="notes">00</span></a>
+<a class="toc-item l1" href="#references"><span class="tn"></span><span class="tt" dir="auto">References</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="references">00</span></a>
+<h2 class="toc-sub" data-keep="1">Figures</h2>
+<a class="toc-item lf" href="#fig-generation"><span class="tn">Figure 1</span><span class="tt" dir="auto">Yearly output of the existing sites, in megawatt-hours</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="fig-generation">00</span></a>
+<a class="toc-item lf" href="#fig-capacity"><span class="tn">Figure 2</span><span class="tt" dir="auto">Planned total capacity at the end of each year, in kilowatts</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="fig-capacity">00</span></a>
+<h2 class="toc-sub" data-keep="1">Tables</h2>
+<a class="toc-item lf" href="#tbl-portfolio"><span class="tn">Table 1</span><span class="tt" dir="auto">Portfolio at the start of the plan, sample data</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="tbl-portfolio">00</span></a>
+<a class="toc-item lf" href="#tbl-routes"><span class="tn">Table 2</span><span class="tt" dir="auto">The three routes compared, sample data</span><span class="tl" aria-hidden="true"></span><span class="pg" data-for="tbl-routes">00</span></a>
+<div class="pagebreak" data-break="before"></div>
+<h1 class="chap" id="why-rooftops-why-now" data-keep="1" data-run="Why rooftops, why now" data-break="before"><span class="hn">1</span><span class="ht">Why rooftops, why now</span></h1>
+<p dir="auto">Brindle Valley Energy Co-operative began with one school roof and forty members. Today it runs eleven sites, and a waiting list of members who want a share in the next one. This paper sets out how the co-operative can answer that demand without taking on debt it cannot carry.</p>
+<p dir="auto">The case rests on a simple idea: a roof that already exists is the cheapest place to make power.<sup class="fn"><a href="#fn-1" id="fnref-1">1</a></sup> Land costs money and planning time. A school, a depot or a village hall already has a south-facing surface and a person who pays the bill.</p>
+<blockquote class="pull" dir="auto"><p dir="auto">A roof we do not use is a quiet cost, and the whole valley pays it.</p></blockquote>
+<p dir="auto">Community energy has grown across the region for a decade <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]</span>. Growth has been uneven, though. Co-operatives with a clear plan for capital and for maintenance have kept their members. Those without one have lost them.</p>
+<h2 class="sec" id="where-we-start" data-keep="1"><span class="hn">1.1</span><span class="ht">Where we start</span></h2>
+<p dir="auto">The co-operative owns eleven sites. <a class="xref" href="#tbl-portfolio">Table 1</a> shows what they are and how much power they make. The figures are sample data, rounded to keep the table readable.</p>
+<div class="tbl" id="tbl-portfolio"><p class="cap"><span class="cap-n">Table 1</span><span class="cap-t" dir="auto">Portfolio at the start of the plan, sample data</span></p><table><thead><tr><th scope="col" dir="auto">Site type</th><th class="al-r" scope="col" dir="auto">Sites</th><th class="al-r" scope="col" dir="auto">Capacity (kW)</th><th class="al-r" scope="col" dir="auto">Share of output</th></tr></thead><tbody><tr><td dir="auto">Primary and secondary schools</td><td class="al-r" dir="auto">4</td><td class="al-r" dir="auto">310</td><td class="al-r" dir="auto">44%</td></tr><tr><td dir="auto">Village halls</td><td class="al-r" dir="auto">3</td><td class="al-r" dir="auto">96</td><td class="al-r" dir="auto">14%</td></tr><tr><td dir="auto">Council depots</td><td class="al-r" dir="auto">2</td><td class="al-r" dir="auto">180</td><td class="al-r" dir="auto">26%</td></tr><tr><td dir="auto">Community farm sheds</td><td class="al-r" dir="auto">2</td><td class="al-r" dir="auto">114</td><td class="al-r" dir="auto">16%</td></tr></tbody></table></div>
+<p dir="auto">Output has grown every year, but the gain per year is shrinking. <a class="xref" href="#fig-generation">Figure 1</a> shows why: the best roofs went first.</p>
+<figure class="fig" id="fig-generation"><div class="fig-img"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Yearly output of the existing sites, in megawatt-hours" xmlns="http://www.w3.org/2000/svg"><title>Yearly output of the existing sites, in megawatt-hours</title><line class="grid" x1="46" y1="266" x2="628" y2="266"/><text class="ax" x="39" y="269.8" text-anchor="end">0</text><line class="grid" x1="46" y1="203" x2="628" y2="203"/><text class="ax" x="39" y="206.8" text-anchor="end">200</text><line class="grid" x1="46" y1="140" x2="628" y2="140"/><text class="ax" x="39" y="143.8" text-anchor="end">400</text><line class="grid" x1="46" y1="77" x2="628" y2="77"/><text class="ax" x="39" y="80.8" text-anchor="end">600</text><line class="grid" x1="46" y1="14" x2="628" y2="14"/><text class="ax" x="39" y="17.8" text-anchor="end">800</text><text class="ax unit" x="46" y="9">MWh</text><text class="ax" x="104.2" y="286" text-anchor="middle">2022</text><text class="ax" x="220.6" y="286" text-anchor="middle">2023</text><text class="ax" x="337" y="286" text-anchor="middle">2024</text><text class="ax" x="453.4" y="286" text-anchor="middle">2025</text><text class="ax" x="569.8" y="286" text-anchor="middle">2026</text><rect class="bar s0" x="62.2" y="136.9" width="84" height="129.1" rx="1.5"/><text class="val" x="104.2" y="130.9" text-anchor="middle">410</text><rect class="bar s0" x="178.6" y="95.9" width="84" height="170.1" rx="1.5"/><text class="val" x="220.6" y="89.9" text-anchor="middle">540</text><rect class="bar s0" x="295" y="64.4" width="84" height="201.6" rx="1.5"/><text class="val" x="337" y="58.4" text-anchor="middle">640</text><rect class="bar s0" x="411.4" y="45.5" width="84" height="220.5" rx="1.5"/><text class="val" x="453.4" y="39.5" text-anchor="middle">700</text><rect class="bar s0" x="527.8" y="34.5" width="84" height="231.5" rx="1.5"/><text class="val" x="569.8" y="28.5" text-anchor="middle">735</text><line class="axis" x1="46" y1="266" x2="628" y2="266"/></svg></div><figcaption><span class="cap-n">Figure 1</span><span class="cap-t" dir="auto">Yearly output of the existing sites, in megawatt-hours</span><span class="fig-src" dir="auto">Sample data for illustration.</span></figcaption></figure>
+<h2 class="sec" id="what-members-want" data-keep="1"><span class="hn">1.2</span><span class="ht">What members want</span></h2>
+<p dir="auto">We asked members what they value most. Three answers came up again and again: lower bills, a say in how the money is used, and a visible local benefit. The first answer is the hardest to promise. Energy prices move, and a co-operative cannot control them.<sup class="fn"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<aside class="callout callout-note" dir="auto"><p class="callout-title">How to read the numbers</p><p dir="auto">Every figure in this paper is sample data written for this example. The co-operative, its members and its results are invented.</p></aside>
+<h1 class="chap" id="three-ways-to-grow" data-keep="1" data-run="Three ways to grow" data-break="before"><span class="hn">2</span><span class="ht">Three ways to grow</span></h1>
+<p dir="auto">We looked at three routes. Each one can stand alone, and each one needs a different kind of member support.</p>
+<h2 class="sec" id="route-a-more-community-roofs" data-keep="1"><span class="hn">2.1</span><span class="ht">Route A: more community roofs</span></h2>
+<p dir="auto">Add roofs on schools, halls and depots. This is the most familiar route and the one members trust. It needs a steady supply of suitable sites, and it needs the host to sign a long lease.</p>
+<ul class="md"><li>Target: nine new sites over five years.</li><li>Typical size: 60 to 120 kW per site.</li><li>Main risk: slow lease talks with public bodies.</li></ul>
+<h2 class="sec" id="route-b-shared-storage" data-keep="1"><span class="hn">2.2</span><span class="ht">Route B: shared storage</span></h2>
+<p dir="auto">Batteries let members use more of their own power in the evening. They also earn money by helping the grid at busy times <span class="cite">[<a href="#ref-3">3</a>]</span>. The technology is young, and prices change fast.</p>
+<h2 class="sec" id="route-c-member-loans" data-keep="1"><span class="hn">2.3</span><span class="ht">Route C: member loans</span></h2>
+<p dir="auto">Members lend money to the co-operative at a fixed, modest rate. Loans are simple to explain and easy to repay. They also need a clear cap, so that no one member carries too much risk.</p>
+<p dir="auto"><a class="xref" href="#tbl-routes">Table 2</a> compares the three routes on cost, speed and risk.</p>
+<div class="tbl" id="tbl-routes"><p class="cap"><span class="cap-n">Table 2</span><span class="cap-t" dir="auto">The three routes compared, sample data</span></p><table><thead><tr><th scope="col" dir="auto">Route</th><th class="al-r" scope="col" dir="auto">Capital needed</th><th class="al-r" scope="col" dir="auto">Time to first power</th><th scope="col" dir="auto">Main risk</th></tr></thead><tbody><tr><td dir="auto">A. Community roofs</td><td class="al-r" dir="auto">£1.4 M</td><td class="al-r" dir="auto">9 months</td><td dir="auto">Lease delays</td></tr><tr><td dir="auto">B. Shared storage</td><td class="al-r" dir="auto">£0.6 M</td><td class="al-r" dir="auto">14 months</td><td dir="auto">Price swings</td></tr><tr><td dir="auto">C. Member loans</td><td class="al-r" dir="auto">£0.1 M set-up</td><td class="al-r" dir="auto">3 months</td><td dir="auto">Over-reliance on a few lenders</td></tr></tbody></table></div>
+<aside class="callout callout-key" dir="auto"><p class="callout-title">Our recommendation</p><p dir="auto">Start with Route A and Route C together. Roofs give members something to see. Loans give the co-operative the money to build them. Add storage in year three, when prices are clearer.</p></aside>
+<h1 class="chap" id="delivering-the-plan" data-keep="1" data-run="Delivering the plan" data-break="before"><span class="hn">3</span><span class="ht">Delivering the plan</span></h1>
+<p dir="auto">The plan has three stages. Each stage ends with a members’ vote, so that the next stage starts only with their consent.</p>
+<ol class="md"><li><strong>Foundations (year one).</strong> Sign two host leases, open the member loan, and hire a part-time site manager.</li><li><strong>Build (years two and three).</strong> Install six roofs. Run a small storage pilot at one school.</li><li><strong>Scale (years four and five).</strong> Add the remaining roofs and decide on wider storage.</li></ol>
+<p dir="auto"><a class="xref" href="#fig-capacity">Figure 2</a> shows the capacity we expect to reach if every stage goes to plan.</p>
+<figure class="fig" id="fig-capacity"><div class="fig-img"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Planned total capacity at the end of each year, in kilowatts" xmlns="http://www.w3.org/2000/svg"><title>Planned total capacity at the end of each year, in kilowatts</title><g class="legend"><rect class="sw s0" x="8" y="6" width="11" height="11" rx="2"/><text class="ax" x="24" y="15.5">Plan</text><rect class="sw s1" x="66.8" y="6" width="11" height="11" rx="2"/><text class="ax" x="82.8" y="15.5">Slow case</text></g><line class="grid" x1="46" y1="266" x2="628" y2="266"/><text class="ax" x="39" y="269.8" text-anchor="end">0</text><line class="grid" x1="46" y1="209.5" x2="628" y2="209.5"/><text class="ax" x="39" y="213.3" text-anchor="end">1,000</text><line class="grid" x1="46" y1="153" x2="628" y2="153"/><text class="ax" x="39" y="156.8" text-anchor="end">2,000</text><line class="grid" x1="46" y1="96.5" x2="628" y2="96.5"/><text class="ax" x="39" y="100.3" text-anchor="end">3,000</text><line class="grid" x1="46" y1="40" x2="628" y2="40"/><text class="ax" x="39" y="43.8" text-anchor="end">4,000</text><text class="ax unit" x="46" y="35">kW</text><text class="ax" x="94.5" y="286" text-anchor="middle">Start</text><text class="ax" x="191.5" y="286" text-anchor="middle">Year 1</text><text class="ax" x="288.5" y="286" text-anchor="middle">Year 2</text><text class="ax" x="385.5" y="286" text-anchor="middle">Year 3</text><text class="ax" x="482.5" y="286" text-anchor="middle">Year 4</text><text class="ax" x="579.5" y="286" text-anchor="middle">Year 5</text><polyline class="line s0" points="94.5,226.5 191.5,219.7 288.5,181.3 385.5,136.1 482.5,90.9 579.5,51.3"/><circle class="dot s0" cx="94.5" cy="226.5" r="3.4"/><circle class="dot s0" cx="191.5" cy="219.7" r="3.4"/><circle class="dot s0" cx="288.5" cy="181.3" r="3.4"/><circle class="dot s0" cx="385.5" cy="136.1" r="3.4"/><circle class="dot s0" cx="482.5" cy="90.9" r="3.4"/><circle class="dot s0" cx="579.5" cy="51.3" r="3.4"/><polyline class="line s1" points="94.5,226.5 191.5,223.1 288.5,201 385.5,170 482.5,138.9 579.5,113.5"/><circle class="dot s1" cx="94.5" cy="226.5" r="3.4"/><circle class="dot s1" cx="191.5" cy="223.1" r="3.4"/><circle class="dot s1" cx="288.5" cy="201" r="3.4"/><circle class="dot s1" cx="385.5" cy="170" r="3.4"/><circle class="dot s1" cx="482.5" cy="138.9" r="3.4"/><circle class="dot s1" cx="579.5" cy="113.5" r="3.4"/><line class="axis" x1="46" y1="266" x2="628" y2="266"/></svg></div><figcaption><span class="cap-n">Figure 2</span><span class="cap-t" dir="auto">Planned total capacity at the end of each year, in kilowatts</span><span class="fig-src" dir="auto">Sample data for illustration.</span></figcaption></figure>
+<p dir="auto">The slow case matters. If lease talks take twice as long, the co-operative still reaches 2.7 MW. It simply gets there later.</p>
+<h2 class="sec" id="paying-for-it" data-keep="1"><span class="hn">3.1</span><span class="ht">Paying for it</span></h2>
+<p dir="auto">Roofs are paid for in three parts: member loans, a bank facility, and a small grant from the regional fund. We assume the grant covers one site in ten.<sup class="fn"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<div class="tbl"><table><thead><tr><th class="al-l" scope="col" dir="auto">Source</th><th class="al-r" scope="col" dir="auto">Share of cost</th></tr></thead><tbody><tr><td class="al-l" dir="auto">Member loans</td><td class="al-r" dir="auto">45%</td></tr><tr><td class="al-l" dir="auto">Bank facility</td><td class="al-r" dir="auto">40%</td></tr><tr><td class="al-l" dir="auto">Regional grant</td><td class="al-r" dir="auto">10%</td></tr><tr><td class="al-l" dir="auto">Reserves</td><td class="al-r" dir="auto">5%</td></tr></tbody></table></div>
+<h1 class="chap" id="risks-and-safeguards" data-keep="1" data-run="Risks and safeguards" data-break="before"><span class="hn">4</span><span class="ht">Risks and safeguards</span></h1>
+<p dir="auto">No plan survives contact with a real roof. These are the risks we watch most closely, and what we will do about each.</p>
+<aside class="callout callout-warning" dir="auto"><p class="callout-title">Concentration of lenders</p><p dir="auto">If a few members hold most of the loans, one change of heart can stall the plan. Cap each member’s loan at a fixed share of the pool.</p></aside>
+<ul class="md"><li><strong>Lease delay.</strong> Open talks with three hosts at once, so one slow answer does not stop the work.</li><li><strong>Price swings.</strong> Fix the price of panels early, and hold a reserve for inverters.</li><li><strong>Volunteer fatigue.</strong> Pay for the site manager’s time. A plan that depends on goodwill alone will not last five years.</li></ul>
+<h2 class="sec" id="what-we-will-report" data-keep="1"><span class="hn">4.1</span><span class="ht">What we will report</span></h2>
+<p dir="auto">Each year the co-operative will publish output, capacity, loan balance and any site that missed its target. Members vote on the report at the annual meeting.</p>
+<h1 class="chap" id="next-steps" data-keep="1" data-run="Next steps" data-break="before"><span class="hn">5</span><span class="ht">Next steps</span></h1>
+<p dir="auto">The board asks members to approve Stage One at the spring meeting. If they do, the first two leases go to the hosts in April, and the member loan opens in May.</p>
+<p dir="auto">For a roof, a lease and a loan, the work starts with a conversation. If you host a roof, or want to lend, talk to the co-operative office.</p>
+<h1 class="chap unnum" id="notes" data-keep="1" data-run="Notes" data-break="before"><span class="ht">Notes</span></h1>
+<p class="endnote" id="fn-1" dir="auto"><span class="en">1</span><span class="et">Roofs also protect the land. Every kilowatt made on a roof is a kilowatt not made in a field. <a class="back" href="#fnref-1" aria-label="Back to the text">↩</a></span></p>
+<p class="endnote" id="fn-2" dir="auto"><span class="en">2</span><span class="et">The paper uses today’s prices throughout. A rise or a fall would change the payback time, not the order of the routes. <a class="back" href="#fnref-2" aria-label="Back to the text">↩</a></span></p>
+<p class="endnote" id="fn-3" dir="auto"><span class="en">3</span><span class="et">The grant is not yet awarded. The plan works without it, but the loan share rises to 55% and the time to first power grows by two months. <a class="back" href="#fnref-3" aria-label="Back to the text">↩</a></span></p>
+<h1 class="chap unnum" id="references" data-keep="1" data-run="References" data-break="before"><span class="ht">References</span></h1>
+<p class="ref" id="ref-1" dir="auto"><span class="rn">[1]</span><span class="rt">Hallam, R. (2024). <em>The Community Energy Ledger: a decade of small projects</em>. Fictional Press. <a class="url" href="https://example.org/ledger">https://example.org/ledger</a></span></p>
+<p class="ref" id="ref-2" dir="auto"><span class="rn">[2]</span><span class="rt">Valley Futures Forum (2025). <em>Pathways for local power</em>. Working paper 14. <a class="url" href="https://example.org/pathways">https://example.org/pathways</a></span></p>
+<p class="ref" id="ref-3" dir="auto"><span class="rn">[3]</span><span class="rt">Ostrander, J. (2025). <em>Batteries at the village scale</em>. Journal of Imagined Energy, 6(2), 40-58.</span></p>
+</div>
+<div id="wp-pages" aria-label="Rooftops Together"></div>
+<script type="application/json" id="wp-cfg">{"labels":{"page":"Page","of":"of","continued":"continued"},"runningTitle":"Rooftops Together","footer":"Brindle Valley Energy Co-operative · Version 1.0","preview":false}</script>
+<script>(function(){var run=function paginateClient() {
+  var doc = document;
+  var cfgEl = doc.getElementById('wp-cfg');
+  var src = doc.getElementById('wp-src');
+  var host = doc.getElementById('wp-pages');
+  if (!cfgEl || !host || (!src && !window.__wpMaster)) return;
+  var cfg = JSON.parse(cfgEl.textContent);
+  var L = cfg.labels || {};
+  // Keep a pristine copy of the source: later passes (after fonts load) start from it.
+  if (!window.__wpMaster) window.__wpMaster = src.cloneNode(true);
+  var work = window.__wpMaster.cloneNode(true);
+  var queue = Array.prototype.slice.call(work.children);
+  host.style.zoom = '';
+  host.textContent = '';
+
+  var sheets = [];
+  var cur = null;
+  var overflow = false;
+
+  function el(tag, cls, text) {
+    var e = doc.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function newSheet(kind) {
+    var s = el('section', 'sheet sheet--' + kind);
+    var body = el('div', 'sheet-body');
+    var info = { el: s, body: body, kind: kind, rhr: null, pn: null, total: null };
+    if (kind !== 'cover') {
+      var head = el('header', 'run-head');
+      head.appendChild(el('span', 'rh-l', cfg.runningTitle || ''));
+      info.rhr = el('span', 'rh-r', '');
+      head.appendChild(info.rhr);
+      var foot = el('footer', 'run-foot');
+      foot.appendChild(el('span', 'rf-l', cfg.footer || ''));
+      var pg = el('span', 'rf-r');
+      pg.appendChild(el('span', 'pl', L.page || 'Page'));
+      pg.appendChild(doc.createTextNode(' '));
+      info.pn = el('b', 'pn', '');
+      pg.appendChild(info.pn);
+      pg.appendChild(doc.createTextNode(' '));
+      pg.appendChild(el('span', 'po', L.of || 'of'));
+      pg.appendChild(doc.createTextNode(' '));
+      info.total = el('b', 'pt', '');
+      pg.appendChild(info.total);
+      foot.appendChild(pg);
+      s.appendChild(head);
+      s.appendChild(foot);
+    }
+    s.appendChild(body);
+    host.appendChild(s);
+    sheets.push(info);
+    return info;
+  }
+
+  function fits(body) {
+    return body.scrollHeight <= body.clientHeight + 1;
+  }
+
+  function lineHeightOf(node) {
+    var cs = getComputedStyle(node);
+    var lh = parseFloat(cs.lineHeight);
+    return lh > 0 ? lh : parseFloat(cs.fontSize) * 1.4;
+  }
+
+  // Keep the text from [0, offset) ("head") or [offset, end) ("tail") of a deep clone.
+  function cutClone(node, offset, side) {
+    var clone = node.cloneNode(true);
+    var walker = doc.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
+    var pos = 0;
+    var kill = [];
+    var t;
+    while ((t = walker.nextNode())) {
+      var start = pos;
+      var end = pos + t.nodeValue.length;
+      pos = end;
+      if (side === 'head') {
+        if (start >= offset) kill.push(t);
+        else if (end > offset) t.nodeValue = t.nodeValue.slice(0, offset - start);
+      } else if (end <= offset) kill.push(t);
+      else if (start < offset) t.nodeValue = t.nodeValue.slice(offset - start);
+    }
+    kill.forEach(function (n) {
+      var p = n.parentNode;
+      p.removeChild(n);
+      while (p !== clone && !p.firstChild && !p.hasAttribute('data-keep-empty')) {
+        var up = p.parentNode;
+        up.removeChild(p);
+        p = up;
+      }
+    });
+    if (side === 'tail') clone.removeAttribute('id');
+    return clone;
+  }
+
+  // Binary search for the largest head (1..count) that still fits on the current sheet.
+  function splitUnits(count, build, minHead, minTail) {
+    var lo = minHead;
+    var hi = count - minTail;
+    var best = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      var parts = build(mid);
+      cur.body.appendChild(parts.head);
+      var ok = fits(cur.body);
+      cur.body.removeChild(parts.head);
+      if (ok) {
+        best = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    return best ? build(best) : null;
+  }
+
+  function splitText(p) {
+    var text = p.textContent;
+    if (text.length < 160) return null;
+    var cands = [];
+    for (var i = 1; i < text.length - 1; i++) if (/\s/.test(text.charAt(i - 1)) && !/\s/.test(text.charAt(i))) cands.push(i);
+    var lh = lineHeightOf(p);
+    var lo = 0;
+    var hi = cands.length - 1;
+    var best = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      var h = cutClone(p, cands[mid], 'head');
+      cur.body.appendChild(h);
+      var ok = fits(cur.body);
+      cur.body.removeChild(h);
+      if (ok) {
+        best = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    // Keep two lines at the foot of the sheet and two at the top of the next (no orphans or widows).
+    for (var guard = 0; best >= 0 && guard < 40; guard++) {
+      var head = cutClone(p, cands[best], 'head');
+      var tail = cutClone(p, cands[best], 'tail');
+      cur.body.appendChild(head);
+      var hh = head.offsetHeight;
+      cur.body.removeChild(head);
+      cur.body.appendChild(tail);
+      var th = tail.offsetHeight;
+      cur.body.removeChild(tail);
+      if (hh < lh * 1.9) return null;
+      if (th >= lh * 1.9) return { head: head, tail: tail };
+      best--;
+    }
+    return null;
+  }
+
+  function splitList(list) {
+    var kids = Array.prototype.slice.call(list.children);
+    var isOl = list.tagName === 'OL';
+    var first = isOl ? parseInt(list.getAttribute('start') || '1', 10) : 1;
+    return splitUnits(kids.length, function (k) {
+      var head = list.cloneNode(false);
+      var tail = list.cloneNode(false);
+      kids.forEach(function (li, i) {
+        (i < k ? head : tail).appendChild(li.cloneNode(true));
+      });
+      tail.removeAttribute('id');
+      if (isOl) tail.setAttribute('start', String(first + k));
+      return { head: head, tail: tail };
+    }, 1, 1);
+  }
+
+  function splitPre(pre) {
+    var lines = pre.textContent.split('\n');
+    if (lines.length < 6) return null;
+    return splitUnits(lines.length, function (k) {
+      var head = pre.cloneNode(false);
+      var tail = pre.cloneNode(false);
+      head.appendChild(el('code', '', lines.slice(0, k).join('\n')));
+      tail.appendChild(el('code', '', lines.slice(k).join('\n')));
+      tail.classList.add('cont');
+      return { head: head, tail: tail };
+    }, 3, 3);
+  }
+
+  function splitTable(box) {
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tbody tr'));
+    if (rows.length < 4) return null;
+    var capN = box.querySelector('.cap-n');
+    return splitUnits(rows.length, function (k) {
+      var head = box.cloneNode(true);
+      var tail = box.cloneNode(true);
+      head.querySelectorAll('tbody tr').forEach(function (tr, i) {
+        if (i >= k) tr.parentNode.removeChild(tr);
+      });
+      tail.querySelectorAll('tbody tr').forEach(function (tr, i) {
+        if (i < k) tr.parentNode.removeChild(tr);
+      });
+      tail.removeAttribute('id');
+      var cap = tail.querySelector('.cap');
+      if (cap) {
+        cap.className = 'cap cap-cont';
+        cap.textContent = '';
+        cap.appendChild(el('span', 'cap-n', (capN ? capN.textContent : '') + ' (' + (L.continued || 'continued') + ')'));
+      }
+      return { head: head, tail: tail };
+    }, 2, 2);
+  }
+
+  function split(item) {
+    var tag = item.tagName;
+    if (tag === 'P') return item.classList.contains('cap') ? null : splitText(item);
+    if (tag === 'UL' || tag === 'OL') return splitList(item);
+    if (tag === 'PRE') return splitPre(item);
+    if (tag === 'DIV' && item.classList.contains('tbl')) return splitTable(item);
+    return null;
+  }
+
+  function onlyKeep(body) {
+    for (var i = 0; i < body.children.length; i++) if (!body.children[i].hasAttribute('data-keep')) return false;
+    return true;
+  }
+
+  function put(item) {
+    for (var guard = 0; guard < 600; guard++) {
+      cur.body.appendChild(item);
+      if (fits(cur.body)) return;
+      cur.body.removeChild(item);
+      var parts = split(item);
+      if (parts) {
+        cur.body.appendChild(parts.head);
+        cur = newSheet('page');
+        item = parts.tail;
+        continue;
+      }
+      if (onlyKeep(cur.body)) {
+        // A fresh sheet and it still does not fit: keep it and report the overflow.
+        cur.body.appendChild(item);
+        overflow = true;
+        return;
+      }
+      var carry = [];
+      while (cur.body.children.length > 1 && cur.body.lastElementChild.hasAttribute('data-keep')) {
+        carry.unshift(cur.body.removeChild(cur.body.lastElementChild));
+      }
+      cur = newSheet('page');
+      carry.forEach(function (c) {
+        cur.body.appendChild(c);
+      });
+    }
+    overflow = true;
+  }
+
+  // ---- pass one: fill the sheets
+  var pendingBreak = false;
+  queue.forEach(function (item) {
+    if (item.getAttribute('data-kind') === 'cover') {
+      var c = newSheet('cover');
+      c.body.appendChild(item);
+      cur = null;
+      return;
+    }
+    if (item.classList.contains('pagebreak')) {
+      pendingBreak = true;
+      return;
+    }
+    var wants = pendingBreak || item.getAttribute('data-break') === 'before';
+    pendingBreak = false;
+    if (!cur || (wants && cur.body.children.length)) cur = newSheet('page');
+    put(item);
+  });
+
+  // ---- pass two: running titles, page numbers, contents
+  var total = sheets.length;
+  var run = '';
+  var pageOf = {};
+  sheets.forEach(function (s, i) {
+    var marks = s.body.querySelectorAll('[data-run]');
+    if (marks.length) run = marks[marks.length - 1].getAttribute('data-run');
+    if (s.rhr) s.rhr.textContent = run;
+    if (s.pn) s.pn.textContent = String(i + 1);
+    if (s.total) s.total.textContent = String(total);
+    s.el.setAttribute('data-page', String(i + 1));
+    var ids = s.el.querySelectorAll('[id]');
+    for (var k = 0; k < ids.length; k++) if (!(ids[k].id in pageOf)) pageOf[ids[k].id] = i + 1;
+  });
+  var nums = host.querySelectorAll('.pg[data-for]');
+  for (var n = 0; n < nums.length; n++) {
+    var pg = pageOf[nums[n].getAttribute('data-for')];
+    nums[n].textContent = pg ? String(pg) : '';
+  }
+
+  // The preview keeps the cover and the first chapter page; the numbers above stay true.
+  if (cfg.preview) {
+    var keepIdx = 0;
+    var firstChap = host.querySelector('h1.chap');
+    sheets.forEach(function (s, i) {
+      if (firstChap && s.el.contains(firstChap)) keepIdx = i;
+    });
+    sheets.forEach(function (s, i) {
+      if (i !== 0 && i !== keepIdx) host.removeChild(s.el);
+    });
+  }
+
+  // Remove the source, so every id exists once and #links reach the sheets.
+  if (src && src.parentNode) src.parentNode.removeChild(src);
+  var root = doc.documentElement;
+  root.setAttribute('data-pages', String(total));
+  root.setAttribute('data-fit', overflow ? 'overflow' : 'ok');
+  window.__wp = { pages: total, pageOf: pageOf };
+
+  // On a small screen, scale the sheets down so the reader sees a whole page width.
+  if (!cfg.preview && !window.__wpZoom) {
+    window.__wpZoom = true;
+    var setZoom = function () {
+      var first = host.firstElementChild;
+      if (!first) return;
+      host.style.zoom = '';
+      var w = first.offsetWidth;
+      var avail = doc.documentElement.clientWidth - 24;
+      host.style.zoom = w > avail ? String(avail / w) : '';
+    };
+    window.addEventListener('resize', setZoom);
+    window.__wpSetZoom = setZoom;
+  }
+  if (window.__wpSetZoom) window.__wpSetZoom();
+};
+var go=function(){try{run()}catch(e){document.documentElement.setAttribute('data-fit','error');console.error(e)}};
+go();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+window.addEventListener('load',go);})();</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Whitepaper",
+      "description": "Turn Markdown and a little JSON into a whitepaper that looks published.",
+      "skills": ["whitepaper-md"]
+    }
+  ]
+}

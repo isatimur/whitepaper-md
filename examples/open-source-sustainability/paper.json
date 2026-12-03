@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "The Maintainer's Ledger",
+  "subtitle": "Making the hidden work of open-source libraries visible",
+  "kicker": "Working Paper No. 7",
+  "organisation": "Institute for Imagined Software Studies",
+  "authors": ["Noor Haverford", "Benedikt Aldous"],
+  "date": "April 2027",
+  "version": "2 (draft)",
+  "abstract": "Open-source libraries rest on the unpaid work of a few maintainers, and most of that work never shows up in commit counts. We propose a lightweight ledger that records each unit of maintenance work with a date, a kind and a time estimate. We test it over twelve weeks on Larkspur, a fictional parsing library. Code was one tenth of the maintainers' hours. Triage and review took more than half. We argue that a small ledger can guide funding and workload decisions.\n\nAll data are invented for illustration.",
+  "keywords": ["open source", "maintenance", "sustainability", "metrics"],
+  "body": "paper.md",
+  "references": [
+    { "id": "commons22", "text": "Ellery, P. (2022). *The quiet commons: who keeps shared code alive?* Journal of Imagined Computing, 9(3), 201-219.", "url": "https://example.org/commons" },
+    { "id": "burnout24", "text": "Sandoval, K., & Reyes, T. (2024). Fatigue among library maintainers. *Imagined Software Review*, 4, 55-70." }
+  ],
+  "theme": "journal",
+  "paper": "letter",
+  "lang": "en",
+  "runningTitle": "The Maintainer's Ledger",
+  "disclaimer": "A fictional working paper written to show the whitepaper-md engine. The institute, the authors, the library and all data are invented."
+}

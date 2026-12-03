@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/whitepaper-md/main/schema/whitepaper-md.schema.json",
+  "title": "Kerbs, Not Paint",
+  "subtitle": "What a city cycling study tells Port Ainsley about safe streets",
+  "kicker": "Policy brief · Transport",
+  "organisation": "Port Ainsley Street Institute",
+  "authors": ["Dr Mei-Lin Castellan", "Rafael Dunmore"],
+  "date": "June 2027",
+  "version": "1",
+  "abstract": "Port Ainsley has painted cycle lanes for ten years, and cycling has barely grown. We counted riders on 14 streets and compared three kinds of lane. Streets with a kerb between bikes and traffic carried far more riders, and more children, than streets with paint alone. We recommend one connected protected route first, junction fixes before long stretches, and a yearly count to check the result.\n\nThe study is fictional. All numbers are sample data.",
+  "highlights": [
+    { "value": "3x", "label": "riders on protected streets (sample)" },
+    { "value": "14", "label": "streets counted (sample)" },
+    { "value": "1 yr", "label": "to finish the first corridor (sample)" }
+  ],
+  "keywords": ["cycling", "street design", "safety"],
+  "body": "paper.md",
+  "references": [
+    { "id": "lanes23", "text": "Brightwater, A. (2023). *Streets that feel safe*. Imagined Transport Review, 11(1), 12-31.", "url": "https://example.org/streets" }
+  ],
+  "theme": "editorial",
+  "paper": "a4",
+  "lang": "en",
+  "runningTitle": "Kerbs, Not Paint",
+  "disclaimer": "A fictional policy brief written to show the whitepaper-md engine. The institute, the city and every number are invented."
+}
