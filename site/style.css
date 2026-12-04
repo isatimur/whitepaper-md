@@ -15,7 +15,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/1.6 var(--text); overflow-x: hidden; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--desk); color: var(--ink); font: 17px/1.6 var(--text); overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--blue); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -113,12 +113,14 @@ section { padding-block: 72px; }
 .examples span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.4; }
 
 /* Footer */
+main { flex: 1 0 auto; }
 .foot { background: var(--ink); color: #c9d1e0; padding: 44px 0 52px; margin-top: 40px; }
 .foot a { color: #fff; }
 .foot-row { display: grid; gap: 14px; font-size: 15px; }
 .foot .wordmark { color: #fff; }
 .foot .wordmark::before { background: #fff; }
-.lost { padding: 110px 0; }
+.lost { padding: 110px 0; display: flex; align-items: center; }
+.lost + .foot { margin-top: 0; }
 .lost h1 { font-size: clamp(44px, 6vw, 84px); margin: 8px 0 18px; }
 
 @media (max-width: 1100px) {
