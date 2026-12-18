@@ -99,3 +99,16 @@ Tell the user the output path, the theme, the paper, the page count and any warn
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
 - **A page is mostly empty before a chapter.** The theme starts each chapter on a new page. Set `"chapterBreak": false` to let chapters flow.
+
+## Related skills
+
+When the job grows past whitepaper-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/whitepaper-md.
+
+- `infographic-md`, when the paper needs infographics: `/plugin install infographic-md@artifacts`
+- `onepager-md`, when the paper needs a one-page summary: `/plugin install onepager-md@artifacts`
+- `pressrelease-md`, when the paper launches with a press release: `/plugin install pressrelease-md@artifacts`
+
+From other collections:
+
+- `archify` from tt-a1i/archify, when the paper needs architecture diagrams: `npx skills add tt-a1i/archify --skill archify`
+- `research` from mattpocock/skills, when the claims need sources checked first: `npx skills add mattpocock/skills --skill research`
